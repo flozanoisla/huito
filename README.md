@@ -3,7 +3,7 @@
 # huito <img src="man/figures/logo.png" align="right" width="200" />
 
 [![CRAN
-status](https://www.r-pkg.org/badges/version/huito.png)](https://CRAN.R-project.org/package=huito)
+status](https://www.r-pkg.org/badges/version/huito)](https://CRAN.R-project.org/package=huito)
 [![DOI](https://zenodo.org/badge/423796397.svg)](https://zenodo.org/badge/latestdoi/423796397)
 [![R-CMD-check](https://github.com/Flavjack/huito/workflows/R-CMD-check/badge.svg)](https://github.com/Flavjack/huito/actions)
 [![CRAN RStudio mirror
