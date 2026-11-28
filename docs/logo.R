@@ -11,7 +11,7 @@ huito_fonts(font)
 label <- label_layout(size = c(5.08, 5.08)
                       , border_width = 0
                       ) %>% 
-  include_image(value = "https://flavjack.github.io/huito/img/shipibo.png"
+  include_image(value = "https://huito.inkaverse.com/img/shipibo.png"
                 , size = c(7, 7)
                 , position = c(2.55, 2.52)
                 # , opts = "image_scale(600)"
@@ -19,7 +19,7 @@ label <- label_layout(size = c(5.08, 5.08)
   include_text(value = "H", size = 45 , position = c(1.15, 2.7), color = "#00a85a", font) %>%
   include_text(value = "u", size = 45 , position = c(2.07, 2.7), color = "#f58735", font) %>%
   include_text(value = "i", size = 45 , position = c(2.73, 2.7), color = "#4774b8", font) %>%
-  include_image(value = "https://flavjack.github.io/huito/img/huito_fruit.png"
+  include_image(value = "https://huito.inkaverse.com/img/huito_fruit.png"
                 , size = c(1.32, 1.32) 
                 , position = c(4.04, 2.65)
                 ) %>%

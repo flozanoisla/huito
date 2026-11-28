@@ -14,16 +14,16 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/Flavjack/huito/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/flozanoisla/huito/blob/HEAD/DESCRIPTION)
 
 Lozano-Isla F, Baldera-Chapoñan V (2026). *huito: Reproducible and
-Flexible Label Design*. R package version 0.2.8,
+Flexible Label Design*. R package version 0.2.9,
 <https://huito.inkaverse.com/>.
 
 @Manual{,\
   title = {huito: Reproducible and Flexible Label Design},\
   author = {Flavio Lozano-Isla and Victor-Hugo Baldera-Chapoñan},\
   year = {2026},\
-  note = {R package version 0.2.8},\
+  note = {R package version 0.2.9},\
   url = {https://huito.inkaverse.com/},\
 }

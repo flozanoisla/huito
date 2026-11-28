@@ -18,7 +18,7 @@ editor_options:
 ---
 
 ```{r setup, include = FALSE}
-source("https://raw.githubusercontent.com/Flavjack/inti/master/pkgdown/favicon/docs.r")
+source("https://raw.githubusercontent.com/flozanoisla/inti/master/pkgdown/favicon/docs.r")
 ```
 
 **Tocapu for R** is an interface developed from the `huito` package, an open-source R package that enables flexible and reproducible label design. Its name evokes *tocapus*, symbolic geometric elements of Andean iconography, integrating a cultural dimension into the technological development.

@@ -38,7 +38,7 @@
 #'              , border_color = "blue"
 #'              ) %>%
 #'   include_image(
-#'     value = "https://flavjack.github.io/inti/img/inkaverse.png"
+#'     value = "https://inkaverse.com/img/inkaverse.png"
 #'     , size = c(2.2, 2.4)
 #'     , position = c(1.2, 1.25)
 #'     #, opts = list("image_rotate(0)", "image_charcoal()")

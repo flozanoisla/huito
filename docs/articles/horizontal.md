@@ -45,7 +45,7 @@ Load package and import fonts.
 `               , border_color ``=`` ``"blue"`\
 `               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
 `  `[`include_image`](http://huito.inkaverse.com/reference/include_image.md)`(`\
-`    value ``=`` ``"https://flavjack.github.io/inti/img/inkaverse.png"`\
+`    value ``=`` ``"https://inkaverse.com/img/inkaverse.png"`\
 `    , size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.1``, ``2.4``)`\
 `    , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1.2``, ``1.25``)`\
 `    ``# , opts = list("image_scale(200)", "image_noise()")`\

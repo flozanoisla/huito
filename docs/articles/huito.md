@@ -24,7 +24,7 @@ individually in the design.
 `label`` ``<-`` `[`label_layout`](http://huito.inkaverse.com/reference/label_layout.md)`(``size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5.08``, ``5.08``)`\
 `                      , border_width ``=`` ``0`\
 `                      ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`include_image`](http://huito.inkaverse.com/reference/include_image.md)`(``value ``=`` ``"https://flavjack.github.io/huito/img/shipibo.png"`\
+`  `[`include_image`](http://huito.inkaverse.com/reference/include_image.md)`(``value ``=`` ``"https://huito.inkaverse.com/img/shipibo.png"`\
 `                , size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``7``, ``7``)`\
 `                , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.55``, ``2.52``)`\
 `                , opts ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``"image_scale(600)"``)`\
@@ -47,7 +47,7 @@ individually in the design.
 `               , color ``=`` ``"#4774b8"`\
 `               , font ``=`` ``font``[``1``]`\
 `               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`include_image`](http://huito.inkaverse.com/reference/include_image.md)`(``value ``=`` ``"https://flavjack.github.io/huito/img/huito_fruit.png"`\
+`  `[`include_image`](http://huito.inkaverse.com/reference/include_image.md)`(``value ``=`` ``"https://huito.inkaverse.com/img/huito_fruit.png"`\
 `                , size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1.3``, ``1.3``)`` `\
 `                , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``4.06``, ``2.6``)`\
 `                ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\

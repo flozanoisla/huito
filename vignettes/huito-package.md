@@ -1,12 +1,12 @@
-***Huito*** es un software de código abierto implementado en el lenguaje de programación R para el diseño de etiquetas de forma flexible y reproducible. El paquete lleva este nombre, ya que el fruto del árbol del ***huito*** (*Genipa americana*) es usado por los nativos amazónicos por sus propiedades colorantes para teñir telas y pintarse el cuerpo ([Figure](#fig_huito)).
+***Huito*** es un software de código abierto implementado en el lenguaje de programación R para el diseño de etiquetas de forma flexible y reproducible. El paquete lleva este nombre, ya que el fruto del árbol del ***huito*** (*Genipa americana*) es usado por los nativos amazónicos por sus propiedades colorantes para teñir telas y pintarse el cuerpo ([Figure huito](#fig_huito)).
 
 ![][image1]
 
-[Figure huito](#fig_huito): El huito (Genipa americana) es una especie de árbol de la familia Rubiaceae. Originaria de los bosques tropicales de América. Los indígenas lo usan para realizar diseños en su cuerpo y teñir telares.
+[Figure huito](#fig_huito): El huito (*Genipa americana*) es una especie de árbol de la familia Rubiaceae. Originaria de los bosques tropicales de América. Los indígenas lo usan para realizar diseños en su cuerpo y teñir telares.
 
 ## **Problema**
 
-La calidad de datos inicia desde la colecta de la información, y en muchos casos no se le presta la debida importancia a este proceso. El desarrollo de etiquetas puede ayudar a reducir el error en la colecta y también acelerar el análisis de los datos ([Figure](#fig_pipeline)).
+La calidad de datos inicia desde la colecta de la información, y en muchos casos no se le presta la debida importancia a este proceso. El desarrollo de etiquetas puede ayudar a reducir el error en la colecta y también acelerar el análisis de los datos ([Figure pipeline](#fig_pipeline)).
 
 ## **Alternativa**
 

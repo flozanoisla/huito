@@ -1,11 +1,11 @@
 # huito
 
 [![CRAN
-status](https://www.r-pkg.org/badges/version/huito.png)](https://CRAN.R-project.org/package=huito)
-[![DOI](https://zenodo.org/badge/423796397.svg)](https://zenodo.org/badge/latestdoi/423796397)
-[![R-CMD-check](https://github.com/Flavjack/huito/workflows/R-CMD-check/badge.svg)](https://github.com/Flavjack/huito/actions)
+status](https://www.r-pkg.org/badges/version/huito)](https://CRAN.R-project.org/package=huito)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6851379.svg)](https://doi.org/10.5281/zenodo.6851379)
+[![R-CMD-check](https://github.com/flozanoisla/huito/workflows/R-CMD-check/badge.svg)](https://github.com/flozanoisla/huito/actions)
 [![CRAN RStudio mirror
-downloads](https://cranlogs.r-pkg.org/badges/grand-total/huito?color=brightgreen.png)](https://r-pkg.org/pkg/huito)
+downloads](https://cranlogs.r-pkg.org/badges/grand-total/huito?color=brightgreen)](https://r-pkg.org/pkg/huito)
 
 The **huito** package is an open-source R package designed to deploy
 reproducible and flexible labels using layers. It is part of the
@@ -30,7 +30,7 @@ recommended to use **pak**:
 `  `[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`\
 `}`\
 \
-`pak``::`[`pkg_install`](https://pak.r-lib.org/reference/pkg_install.html)`(``"Flavjack/huito"``)`
+`pak``::`[`pkg_install`](https://pak.r-lib.org/reference/pkg_install.html)`(``"flozanoisla/huito"``)`
 
 After installation, load the package:
 

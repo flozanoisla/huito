@@ -1,6 +1,6 @@
 Package: huito
 Type: Package
-Version: 0.2.8.9000
+Version: 0.2.9
 Title: Reproducible and Flexible Label Design
 Description: An open-source R package to deploys reproducible and flexible labels using layers. 
   The 'huito' package is part of the 'inkaverse' project for developing different procedures and
@@ -14,8 +14,8 @@ Authors@R: c(
     person("Inkaverse", role = "cph")
     )
 License: GPL-3 | file LICENSE
-URL: https://huito.inkaverse.com/, https://github.com/Flavjack/huito
-BugReports: https://github.com/Flavjack/huito/issues
+URL: https://huito.inkaverse.com/, https://github.com/flozanoisla/huito
+BugReports: https://github.com/flozanoisla/huito/issues
 Depends: 
   magick,
   cowplot,
@@ -43,4 +43,4 @@ LazyData: true
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 SystemRequirements: pandoc
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1

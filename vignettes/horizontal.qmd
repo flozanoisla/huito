@@ -19,7 +19,7 @@ editor_options:
 
 ```{r setup}
 #| include: false
-source("https://raw.githubusercontent.com/Flavjack/inti/master/pkgdown/favicon/docs.r")
+source("https://raw.githubusercontent.com/flozanoisla/inti/master/pkgdown/favicon/docs.r")
 ```
 
 # Create the experimental field book
@@ -66,7 +66,7 @@ label <- fb %>%
                , border_color = "blue"
                ) %>%
   include_image(
-    value = "https://flavjack.github.io/inti/img/inkaverse.png"
+    value = "https://inkaverse.com/img/inkaverse.png"
     , size = c(2.1, 2.4)
     , position = c(1.2, 1.25)
     # , opts = list("image_scale(200)", "image_noise()")

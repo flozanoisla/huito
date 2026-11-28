@@ -31,7 +31,7 @@ home:
   description: Flexible and Reproducible Label Designs
   links:
   - text: Support the project
-    href: https://github.com/sponsors/flavjack
+    href: https://github.com/sponsors/flozanoisla
   - text: More apps
     href: https://inkaverse.com/
 
@@ -51,10 +51,10 @@ navbar:
       href: articles/package.html
     github:
       icon: fab fa-github fa-lg
-      href: https://github.com/flavjack/huito/
+      href: https://github.com/flozanoisla/huito/
     sponsor:
       icon: fas fa-heart fa-lg
-      href: https://github.com/sponsors/Flavjack
+      href: https://github.com/sponsors/flozanoisla
     reference:
       text: "Functions"
       icon: fa-file-code fa-lg
