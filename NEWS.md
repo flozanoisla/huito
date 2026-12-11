@@ -2,6 +2,7 @@
 
 - Fixed broken image URLs in examples and vignettes after the GitHub username change (`Flavjack` -> `flozanoisla`).
 - Updated repository, bug report and sponsor links to <https://github.com/flozanoisla/huito>.
+- Updated the Tocapu vignette with the new app features (Label/Sticker modes, huito examples, interactive canvas, hexagon frame and PNG export) and new screenshots.
 
 # huito 0.2.8
 

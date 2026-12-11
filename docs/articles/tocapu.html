@@ -120,7 +120,7 @@
 </div>
 <section class="section level2"><h2 id="app-modules">App modules<a class="anchor" aria-label="anchor" href="#app-modules"></a>
 </h2>
-<p>The application is composed of three tabs. The “Design” tab can be used in two ways, depending on whether the labels are linked to a fieldbook or built as a standalone design.</p>
+<p>The application is organized in three tabs that follow the workflow <strong>load data → design → download</strong>. A progress bar and a “Next” link at the top of each tab guide you through the steps, and the interface is available in English and Spanish (EN/ES switch).</p>
 <table class="table caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -133,28 +133,28 @@
 <tbody>
 <tr class="odd">
 <td><strong>Intro</strong></td>
-<td>Import the fieldbook (Google Sheet URL or Excel file). Only required for data-driven labels.</td>
+<td>Import the fieldbook (public Google Sheet URL or Excel file). Optional: without data you can still design static labels.</td>
 </tr>
 <tr class="even">
 <td><strong>Design</strong></td>
-<td>Build the label layout with layers (text, image, QR, shape). Two use cases: <strong>data-driven labels</strong> (fields bound to fieldbook columns) or <strong>shapes / sticker design</strong> (freeform, manually written elements). Either way, the design can be saved and reloaded as a <code>.json</code> template.</td>
+<td>Build the label with layers (text, image, QR) on an interactive canvas. Two modes: <strong>Label</strong> (data-driven labels, one per fieldbook row) and <strong>Sticker</strong> (a single design inside a hexagon frame). Designs can start from the <strong>huito examples</strong> and be saved/reloaded as a <code>.json</code> file.</td>
 </tr>
 <tr class="odd">
 <td><strong>Download</strong></td>
-<td>Preview and export the final labels to PDF or PNG, in any paper size, with the number of copies and spacing you need.</td>
+<td>Preview the sheet and export it to PDF (labels) or PNG (stickers), in any paper size, with the number of labels and spacing you need.</td>
 </tr>
 </tbody>
 </table></section><section class="section level2"><h2 id="data-processing">Data processing<a class="anchor" aria-label="anchor" href="#data-processing"></a>
 </h2>
 <section class="level2"><h3 id="fieldbook">Fieldbook<a class="anchor" aria-label="anchor" href="#fieldbook"></a>
 </h3>
-<p>If your labels will be <strong>linked to a database</strong>, go to the “Intro” tab first and load your fieldbook. Tocapu reads it directly from a <strong>Google Sheet URL</strong> or from an uploaded <strong>Excel (.xlsx) file</strong>.</p>
-<p>Each row of the sheet becomes one label, and each column (e.g. qrcode, plots, ntreat, variedad, dosis_fd, sort, block) becomes a data field that can be linked to a text or QR element in the “Design” tab. If you only want to build a standalone design (a logo, a sticker), this step is not necessary — you can go directly to “Design”.</p>
+<p>If your labels will be <strong>linked to a database</strong>, go to the “Intro” tab first and load your fieldbook. Tocapu reads it from a <strong>public Google Sheet URL</strong> (shared as “Anyone with the link can view”; the tab in the link, <code>gid</code>, is the one loaded) or from an uploaded <strong>Excel (.xlsx / .xls) file</strong>.</p>
+<p>Once loaded, the data is shown in a searchable table together with a summary of the source (rows and columns), and it can be removed with <strong>Clear data</strong>. Each row of the sheet becomes one label, and each column (e.g. <code>barcode</code>, <code>plots</code>, <code>block</code>, <code>condition</code>, <code>genotypes</code>) becomes a field that can be linked to a text or QR element in the “Design” tab. If you only want to build a standalone design (a logo, a sticker), this step is not necessary — go directly to “Design”.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img src="tocapu_intro.jpeg" style="width:100.0%"></p>
-<figcaption>Intro tab: import the fieldbook from a Google Sheet or an Excel file</figcaption></figure>
+<figcaption>Intro tab: fieldbook imported from an Excel file (24 rows, 5 columns)</figcaption></figure>
 </div>
 </div>
 </div>
@@ -163,68 +163,69 @@
 <p>The “Design” tab has three panels:</p>
 <ul>
 <li>
-<strong>Customization</strong> (left): Google Fonts to load, label <strong>width/height</strong> (cm), <strong>background color</strong> and <strong>border</strong> (color and thickness).</li>
+<strong>Settings</strong> (left): the <strong>Label / Sticker</strong> mode switch, label <strong>width/height</strong> (cm), <strong>background</strong> color and <strong>border</strong> (color and thickness), the <strong>huito examples</strong> to start from, the <strong>Google Fonts</strong> to load, and the <strong>Design history</strong> (export/import <code>.json</code>).</li>
 <li>
-<strong>Canvas</strong> (center): a live preview of the label, showing exactly how it will look once exported.</li>
+<strong>Canvas</strong> (center): an interactive, live preview of the label. Click an element to select it, drag it to move it, use the corners to resize it and the arrow keys to nudge it (Shift = x5). The toolbar shows the position of the selected element and allows centering it horizontally or vertically, changing its layer order, duplicating or deleting it, and toggling <strong>Snap</strong>. With a fieldbook loaded, <strong>Preview row</strong> lets you browse the labels row by row.</li>
 <li>
-<strong>Elements</strong> (right): the layers that make up the label. Four types are available:
+<strong>Elements</strong> (right): the layers that make up the label. Three types are available:
 <ul>
 <li>
-<code>TEXT</code> — a fixed, manually written text, or a field mapped from the fieldbook (e.g. <code>variedad</code>, <code>plots</code>).</li>
+<code>Text</code> — a fixed, manually written text, or a field mapped from the fieldbook (e.g. <code>condition</code>, <code>genotypes</code>).</li>
 <li>
-<code>IMAGE</code> — a logo or picture, either uploaded or linked from a URL.</li>
+<code>Image</code> — a logo or picture, from a URL or a local file.</li>
 <li>
-<code>QR</code> — a QR code generated from a fieldbook column (e.g. <code>qrcode</code>).</li>
-<li>
-<code>SHAPE</code> — geometric shapes (rectangles, hexagons, etc.) used as backgrounds or decorative panels.</li>
+<code>QR</code> — a QR code generated from a fieldbook column (e.g. <code>barcode</code>), with adjustable error correction (L/M/Q/H).</li>
 </ul>
 </li>
 </ul>
-<p>Layers can be reordered, resized and repositioned on the canvas, and each one can be deleted (✕) or hidden. Whether the design ends up being data-driven or a standalone shape/sticker just depends on which layers you add and whether you bind them to a fieldbook column or type them in manually.</p>
-<section class="level3"><h4 id="data-driven-labels">Data-driven labels<a class="anchor" aria-label="anchor" href="#data-driven-labels"></a>
+<p>Each layer can be collapsed (–) or deleted (✕), and its properties (position, size, angle, font, color, etc.) can be edited from its panel.</p>
+<section class="level3"><h4 id="huito-examples">huito examples<a class="anchor" aria-label="anchor" href="#huito-examples"></a>
 </h4>
-<p>When elements are bound to fieldbook columns, one label is generated <strong>per row</strong> of the data. A typical example combines a <code>QR</code> layer (bound to <code>qrcode</code>), one or two <code>TEXT</code> layers (e.g. <code>plots</code>, <code>variedad</code>) and an institutional <code>IMAGE</code> (logo), over a ruler-style background used to size specimens or samples in the field.</p>
+<p>The designs published on <a href="https://huito.inkaverse.com/" class="external-link">huito.inkaverse.com</a> are available directly in the app (<strong>Vertical label (QR)</strong>, <strong>Horizontal label</strong> and <strong>huito sticker</strong>). Loading one replaces the current design and adapts it to the loaded fieldbook, so it can be used as a ready-to-edit starting point.</p>
+</section><section class="level3"><h4 id="data-driven-labels-label-mode">Data-driven labels (Label mode)<a class="anchor" aria-label="anchor" href="#data-driven-labels-label-mode"></a>
+</h4>
+<p>When elements are bound to fieldbook columns, one label is generated <strong>per row</strong> of the data. The example below is the “Vertical label (QR)” design: a <code>QR</code> layer bound to <code>barcode</code>, <code>Text</code> layers bound to <code>plots</code>, <code>condition</code> and <code>genotypes</code>, an institutional logo and two ruler-style images used to size specimens or samples in the field.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img src="tocapu_design_qr.jpeg" style="width:100.0%"></p>
-<figcaption>Design tab: data-driven label, with QR, text and logo layers bound to the fieldbook (5.2 x 10 cm)</figcaption></figure>
+<figcaption>Design tab (Label mode): data-driven label with the QR element selected, bound to the barcode column (5.2 x 10 cm)</figcaption></figure>
 </div>
 </div>
 </div>
 </section><section class="level3"><h4 id="export-for-labels">Export for labels<a class="anchor" aria-label="anchor" href="#export-for-labels"></a>
 </h4>
-<p>For field labels generated from a fieldbook, several copies are usually printed together on a standard sheet. Here 16 QR labels are laid out on an A4 (21 x 29.7 cm) page, each numbered sequentially from the data.</p>
+<p>For field labels generated from a fieldbook, several labels are printed together on a standard sheet. Tocapu computes the layout automatically: here the 24 labels of the fieldbook are distributed 3 x 2 per page over 4 A4 (21 x 29.7 cm) pages. Press <strong>Preview</strong> to generate the sheet; the <strong>PDF</strong> download reuses the last preview, so it is instant.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img src="tocapu_download_a4.jpeg" style="width:100.0%"></p>
-<figcaption>Download tab: 16 data-driven QR labels exported together on an A4 sheet</figcaption></figure>
+<figcaption>Download tab: 24 data-driven QR labels laid out on A4 sheets (3 x 2 per page)</figcaption></figure>
 </div>
 </div>
 </div>
-</section><section class="level3"><h4 id="shapes-sticker-design">Shapes / sticker design<a class="anchor" aria-label="anchor" href="#shapes-sticker-design"></a>
+</section><section class="level3"><h4 id="shapes-sticker-design-sticker-mode">Shapes / sticker design (Sticker mode)<a class="anchor" aria-label="anchor" href="#shapes-sticker-design-sticker-mode"></a>
 </h4>
-<p>Because every element is an independent layer, Tocapu can also be used <strong>without any fieldbook</strong>, to build a standalone shape or sticker. In this example a <code>SHAPE</code> (hexagon) is used as a background panel, with an <code>IMAGE</code> layer and a manually written <code>TEXT</code> layer placed on top. This produces a <strong>single</strong> design, not one per row.</p>
+<p>Tocapu can also be used <strong>without any fieldbook</strong>, to build a standalone sticker. In <strong>Sticker</strong> mode, a <strong>hexagon frame</strong> covers the whole label (like <code><a href="../reference/include_shape.html">huito::include_shape()</a></code>): it goes over images and under texts and QR codes, and its border color, border width and panel color can be customized. In this example (“huito sticker”) an <code>Image</code> layer and several manually written <code>Text</code> layers are placed inside the hexagon. This produces a <strong>single</strong> design, not one per row.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img src="tocapu_design_logo.jpeg" style="width:100.0%"></p>
-<figcaption>Design tab: standalone shape/sticker design, built from a shape, an image and a manual text layer (5.08 x 5.08 cm)</figcaption></figure>
+<figcaption>Design tab (Sticker mode): hexagon sticker built from an image and manual text layers (5.08 x 5.08 cm)</figcaption></figure>
 </div>
 </div>
 </div>
 </section><section class="level3"><h4 id="design-history">Design history<a class="anchor" aria-label="anchor" href="#design-history"></a>
 </h4>
-<p>Whichever path you take, the full layer design (shapes, text, images, QR) can be saved as a <code>.json</code> template from <strong>Design history</strong>, and reloaded later (<code>CHOOSE .JSON</code>) to rebuild the exact same layout - useful for replicating a label across other experiments or trials, or reusing a sticker design, without redoing the layer setup each time.</p>
-</section></section><section class="level2"><h3 id="export-for-forms">Export for forms<a class="anchor" aria-label="anchor" href="#export-for-forms"></a>
+<p>Whichever mode you use, the full design (label settings, text, images, QR) can be saved as a <code>.json</code> file with <strong>Export</strong> in <strong>Design history</strong>, and loaded back later with <strong>Import</strong> to rebuild the exact same layout - useful for replicating a label across other experiments or trials, or reusing a sticker design, without redoing the layer setup each time.</p>
+</section></section><section class="level2"><h3 id="export-for-stickers">Export for stickers<a class="anchor" aria-label="anchor" href="#export-for-stickers"></a>
 </h3>
-<p>For a standalone shape/sticker design, the paper size can be set to match the label exactly - here the predefined “Hexbin” preset (5.5 x 5.5 cm) - and exported as a single PNG, with the shape’s fill color used as the transparency panel.</p>
+<p>For a sticker, the paper size can be set to match the design exactly - here the predefined “Hexbin” preset (5.5 x 5.5 cm) - and exported as a <strong>PNG</strong> at the selected resolution (dpi). In the PNG, the panel color of the hexagon becomes transparent, so the sticker is ready to print or share.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure><p><img src="tocapu_download_hexbin.jpeg" style="width:100.0%"></p>
-<figcaption>Download tab: single shape/sticker exported at the “Hexbin” preset size (5.5 x 5.5 cm) with synced panel color</figcaption></figure>
+<figcaption>Download tab: sticker exported at the “Hexbin” preset size (5.5 x 5.5 cm); the panel color becomes transparent in the PNG</figcaption></figure>
 </div>
 </div>
 </div>
