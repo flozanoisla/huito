@@ -53,3 +53,23 @@ test_that("label_load importa disenos de Tocapu", {
   img <- l$opts[l$opts$element == "image", ]
   expect_equal(unlist(img$value[img$option == "opts"]), "image_rotate(90)")
 })
+
+test_that("label_load lee el sticker circular y Code 128 de Tocapu", {
+  design <- list(
+    meta = list(app = "Tocapu", version = 2)
+    , label = list(width = 5.08, height = 5.08)
+    , mode = "sticker"
+    , sticker = list(shape = "circle", border_width = 3)
+    , layer_order = list(list(type = "qr", id = 1))
+    , qrs = list(`1` = list(source = "Manual", manual = "HUITO-01", x = 2.5, y = 2.5, size = 3, code = "code128"))
+  )
+  f <- tempfile(fileext = ".json")
+  on.exit(unlink(f), add = TRUE)
+  jsonlite::write_json(design, f, auto_unbox = TRUE)
+  l <- label_load(f)
+  shape <- l$opts[l$opts$element == "shape", ]
+  expect_equal(unlist(shape$value[shape$option == "value"]), "circle")
+  bc <- l$opts[l$opts$element == "barcode", ]
+  expect_equal(unlist(bc$value[bc$option == "code"]), "code128")
+  expect_equal(unlist(bc$value[bc$option == "size"]), "3*1.05")
+})

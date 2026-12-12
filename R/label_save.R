@@ -148,7 +148,7 @@ tocapu_to_label <- function(design, data = NULL) {
   add_frame <- function(label) {
     st <- design$sticker %||% list()
     include_shape(label
-                  , value = "hexagon"
+                  , value = if (identical(st$shape, "circle")) "circle" else "hexagon"
                   , size = min(w, h)
                   , position = c(w / 2, h / 2)
                   , border_color = st$border_color %||% "black"
@@ -224,9 +224,12 @@ tocapu_to_label <- function(design, data = NULL) {
 
       size <- num(ly$size, 2)
 
+      code128 <- identical(ly$code, "code128")
+
       label <- include_barcode(label
                                , value = source_value(ly)
-                               , size = c(size, size)
+                               , code = if (code128) "code128" else "qr"
+                               , size = c(size, if (code128) size * 0.35 else size)
                                , position = c(num(ly$x, w / 2), num(ly$y, h / 2)))
 
     }
