@@ -45,7 +45,10 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          # local::. instala huito antes del check: en Windows, Quarto renderiza
+          # las viñetas en otro proceso de R que no ve la librería temporal
+          # de R CMD build y falla con "there is no package called 'huito'"
+          extra-packages: any::rcmdcheck, local::.
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2

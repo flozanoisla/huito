@@ -35,7 +35,9 @@ Suggests:
   rmarkdown, 
   quarto,
   gsheet,
-  inti
+  inti,
+  testthat (>= 3.0.0)
+Config/testthat/edition: 3
 VignetteBuilder:
   knitr,
   quarto
