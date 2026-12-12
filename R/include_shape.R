@@ -3,7 +3,7 @@
 #' Insert shape in label
 #'
 #' @param label label output (table)
-#' @param value type of shape (string: "hexagon")
+#' @param value type of shape: "hexagon" or "circle" (string: "hexagon")
 #' @param size shape size (numeric: 5.08)
 #' @param position position coordinate (numeric: NA)
 #' @param border_color image color (string: "black")
@@ -35,6 +35,18 @@
 #'                )
 #'                
 #' label %>% label_print("sample")
+#'
+#' # round sticker
+#' sticker <- label_layout(size = c(5.08, 5.08)) %>%
+#'   include_shape(value = "circle"
+#'                 , size = 5.08
+#'                 , position = c(2.54, 2.54)
+#'                 , border_width = 3
+#'                 , panel_color = "blue"
+#'                 ) %>%
+#'   include_text(value = "huito", position = c(2.54, 2.54), size = 24)
+#'
+#' sticker %>% label_print("sample")
 #' 
 #' ts <- label$opts
 #'                
@@ -67,14 +79,10 @@ include_shape <- function(label
   
 # param -------------------------------------------------------------------
   
-  panel_size <- if(any(is.null(panel_size)) || any(is.na(panel_size)) || any(panel_size == "")) {
-    size*1.157175
-  } else if(is.character(panel_size)) {
-    panel_size %>% as.numeric()
-  } else { panel_size }
+  value <- match.arg(tolower(value), c("hexagon", "circle"))
   
   size <- if(any(is.null(size)) || any(is.na(size)) || any(size == "")) {
-    stop("include hexagon size")
+    stop("include ", value, " size")
   } else if(is.character(size)) {
     size %>%
       gsub("[[:space:]]", "", .) %>%
@@ -82,7 +90,11 @@ include_shape <- function(label
       unlist() %>% as.numeric()
   } else { size }
   
-  if(size > panel_size) "Panel size should be bigger than the hexagon size"
+  panel_size <- if(any(is.null(panel_size)) || any(is.na(panel_size)) || any(panel_size == "")) {
+    size * shape_panel_ratio(value)
+  } else if(is.character(panel_size)) {
+    panel_size %>% as.numeric()
+  } else { panel_size }
   
 # -------------------------------------------------------------------------
 
@@ -130,7 +142,7 @@ include_shape <- function(label
     tibble::enframe(name = "option") %>%
     dplyr::mutate("element" := "shape") %>%
     dplyr::mutate("type" := "static") %>%
-    dplyr::select(.data$element, .data$type, dplyr::everything()) %>%
+    dplyr::select("element", "type", dplyr::everything()) %>%
     dplyr::bind_rows(label$opts, .) %>%
     dplyr::mutate(nlayer = dplyr::case_when(
       is.na(nlayer) ~ length(unique(nlayer)) - 1

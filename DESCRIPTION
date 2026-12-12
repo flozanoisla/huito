@@ -29,7 +29,8 @@ Imports:
   sysfonts, 
   showtext, 
   qrcode, 
-  pdftools
+  pdftools,
+  jsonlite
 Suggests: 
   knitr, 
   rmarkdown, 

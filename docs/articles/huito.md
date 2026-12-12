@@ -50,7 +50,7 @@ label <- label_layout(size = c(5.08, 5.08)
                , color = "#4774b8"
                , font = font[1]
                ) %>%
-  include_image(value = "https://huito.inkaverse.com/img/huito_fruit.png"
+  include_image(value = system.file("img", "huito_fruit.png", package = "huito")
                 , size = c(1.3, 1.3) 
                 , position = c(4.06, 2.6)
                 ) %>%

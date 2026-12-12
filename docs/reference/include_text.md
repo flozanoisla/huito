@@ -16,7 +16,8 @@ include_text(
   type = "static",
   color = NA,
   angle = 0,
-  opts = NA
+  opts = NA,
+  max_width = NA
 )
 ```
 
@@ -65,6 +66,12 @@ include_text(
 - opts:
 
   list arguments from draw_label()
+
+- max_width:
+
+  maximum text width in label units. When the text is wider, the font
+  size is reduced so it fits; useful for long dynamic values (numeric:
+  NA, no limit)
 
 ## Value
 

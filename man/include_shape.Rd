@@ -20,7 +20,7 @@ include_shape(
 \arguments{
 \item{label}{label output (table)}
 
-\item{value}{type of shape (string: "hexagon")}
+\item{value}{type of shape: "hexagon" or "circle" (string: "hexagon")}
 
 \item{size}{shape size (numeric: 5.08)}
 
@@ -62,6 +62,18 @@ label <- label_layout(data = NA
                )
                
 label \%>\% label_print("sample")
+
+# round sticker
+sticker <- label_layout(size = c(5.08, 5.08)) \%>\%
+  include_shape(value = "circle"
+                , size = 5.08
+                , position = c(2.54, 2.54)
+                , border_width = 3
+                , panel_color = "blue"
+                ) \%>\%
+  include_text(value = "huito", position = c(2.54, 2.54), size = 24)
+
+sticker \%>\% label_print("sample")
 
 ts <- label$opts
                

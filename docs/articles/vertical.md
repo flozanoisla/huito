@@ -54,7 +54,7 @@ label <- fb %>%
     border_width = 1.5
   ) %>%
   include_image(
-    value = "https://inkaverse.com/img/inkaverse.png"
+    value = system.file("img", "inkaverse.png", package = "huito")
     ,
     size = c(1.3, 1.5)
     ,
@@ -73,7 +73,7 @@ label <- fb %>%
     ,
     font = font[1]
   )  %>%
-  include_image(value = "https://huito.inkaverse.com/img/scale.pdf"
+  include_image(value = system.file("img", "scale.pdf", package = "huito")
                 ,
                 size = c(5, 1)
                 ,
@@ -105,7 +105,7 @@ label <- fb %>%
     ,
     font = font[2]
   )  %>%
-  include_image(value = "https://huito.inkaverse.com/img/scale.pdf"
+  include_image(value = system.file("img", "scale.pdf", package = "huito")
                 ,
                 size = c(5, 1)
                 ,

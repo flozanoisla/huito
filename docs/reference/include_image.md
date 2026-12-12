@@ -58,7 +58,7 @@ library(huito)
 
 label <- label_layout(size = c(10, 2.5), border_color = "blue") %>%
   include_image(
-    value = "https://inkaverse.com/img/inkaverse.png"
+    value = system.file("img", "inkaverse.png", package = "huito")
     , size = c(2.4, 2.4)
     , position = c(1.2, 1.25)
     )

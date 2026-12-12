@@ -114,7 +114,7 @@ if(FALSE) {
   
   hex <- hexbin(dx = size) %>% 
     dplyr::as_tibble() %>% 
-    dplyr::select(.data$x, .data$y) 
+    dplyr::select("x", "y") 
   hex <- rbind(hex, hex[1, ])
   
   # -------------------------------------------------------------------------
@@ -137,7 +137,7 @@ if(FALSE) {
   plot <- ggplot2::ggplot() +
     scale_x_continuous(expand = c(0, border_width/10)) +
     scale_y_continuous(expand = c(0, border_width/10)) +
-    ggplot2::theme(panel.background = element_rect(colour = panel_color, size = border_width*2, fill = NA)
+    ggplot2::theme(panel.background = element_rect(colour = panel_color, linewidth = border_width*2, fill = NA)
                    , line = element_blank()
                    , rect = element_blank()
                    , axis.text = element_blank()
@@ -153,13 +153,13 @@ if(FALSE) {
                    , plot.margin = unit(rep(0, 4), units)
                    , panel.border = element_blank()
                    ) +
-    ggplot2::geom_polygon(aes_(x = ~x, y = ~y)
+    ggplot2::geom_polygon(aes(x = .data$x, y = .data$y)
                           , data = inversion
                           , fill = panel_color
                           ) +
-    ggplot2::geom_polygon(aes_(x = ~x, y = ~y)
+    ggplot2::geom_polygon(aes(x = .data$x, y = .data$y)
                           , data = hex
-                          , size = border_width
+                          , linewidth = border_width
                           , color = border_color
                           , fill = background
                           ) 

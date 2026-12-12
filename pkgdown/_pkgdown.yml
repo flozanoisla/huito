@@ -1,4 +1,4 @@
-url: http://huito.inkaverse.com/
+url: https://huito.inkaverse.com/
 
 development:
   mode: auto
@@ -71,12 +71,16 @@ navbar:
         href: articles/vertical.html
       - text: "Horizontal labels"
         href: articles/horizontal.html
+      - text: "Sheets, barcodes and printers"
+        href: articles/sheets.html
     stickers:
       text: "stickers"
       icon: fa-pencil-alt fa-lg
       menu:
       - text: "Huito"
         href: articles/huito.html
+      - text: "Huito circle"
+        href: articles/huito-circle.html
       - text: "GerminaR"
         href: articles/GerminaR.html
       - text: "Inkaverse"
@@ -85,3 +89,36 @@ navbar:
       text: "Tocapu"
       icon: fa-gamepad fa-lg
       href: articles/tocapu.html
+
+reference:
+- title: Label design
+  desc: Create the label, print it and save the design.
+  contents:
+  - label_layout
+  - label_print
+  - label_template
+  - label_save
+  - label_load
+- title: Layers
+  desc: Elements added to the label, one layer at a time.
+  contents:
+  - include_text
+  - include_image
+  - include_barcode
+  - include_shape
+  - include_line
+  - include_box
+- title: Graphics
+  desc: Barcodes and shapes as ggplot2 objects.
+  contents:
+  - barcode_qr
+  - barcode_code128
+  - shape_hexagon
+  - shape_circle
+  - image_import
+- title: Utilities
+  contents:
+  - huito_fonts
+  - huito_app
+  - fieldbook
+  - reexports

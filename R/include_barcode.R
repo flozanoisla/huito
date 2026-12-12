@@ -7,12 +7,33 @@
 #' @param units units for the label options
 #' @param size image size
 #' @param position position coordinate
-#' @param color image color
+#' @param color bar color (string: "black"; "auto" means black)
 #' @param value column or path
+#' @param code barcode symbology: "qr" (QR code) or "code128" (linear
+#'   Code 128) (string: "qr")
 #'
 #' @return data frame
 #'
 #' @export
+#'
+#' @examples
+#'
+#' library(huito)
+#'
+#' label <- label_layout(data = fieldbook
+#'                       , size = c(10, 2.5)
+#'                       ) %>%
+#'   include_barcode(value = "barcode"
+#'                   , code = "code128"
+#'                   , size = c(6, 1.2)
+#'                   , position = c(5, 1.6)
+#'                   ) %>%
+#'   include_text(value = "barcode"
+#'                , position = c(5, 0.5)
+#'                , size = 8
+#'                )
+#'
+#' label %>% label_print(mode = "sample")
 #'
 
 include_barcode <- function(label
@@ -22,6 +43,7 @@ include_barcode <- function(label
                   , type = "static"
                   , color = "auto"
                   , units = "cm"
+                  , code = "qr"
                   ) {
 
   # test --------------------------------------------------------------------
@@ -67,9 +89,11 @@ include_barcode <- function(label
 
   # -------------------------------------------------------------------------
 
-  color <- if(any(is.null(color)) || any(is.na(color)) || any(color == "")) {
+  color <- if(any(is.null(color)) || any(is.na(color)) || any(color == "") || any(color == "auto")) {
     "black"
   } else {color}
+
+  code <- match.arg(tolower(code), c("qr", "code128"))
 
 # options -----------------------------------------------------------------
 
@@ -78,11 +102,12 @@ include_barcode <- function(label
               , position = position %>% paste0(collapse = "*")
               , color = color
               , units = units
+              , code = code
               ) %>%
     tibble::enframe(name = "option") %>%
     dplyr::mutate(element = "barcode") %>%
     dplyr::mutate(type = type) %>%
-    dplyr::select(.data$element, type, dplyr::everything()) %>%
+    dplyr::select("element", "type", dplyr::everything()) %>%
     dplyr::bind_rows(label$opts, .) %>%
     dplyr::mutate(nlayer = dplyr::case_when(
       is.na(nlayer) ~ length(unique(nlayer)) - 1

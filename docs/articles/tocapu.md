@@ -122,7 +122,7 @@ page)
 Tocapu can also be used **without any fieldbook**, to build a standalone
 sticker. In **Sticker** mode, a **hexagon frame** covers the whole label
 (like
-[`huito::include_shape()`](http://huito.inkaverse.com/reference/include_shape.md)):
+[`huito::include_shape()`](https://huito.inkaverse.com/reference/include_shape.md)):
 it goes over images and under texts and QR codes, and its border color,
 border width and panel color can be customized. In this example (“huito
 sticker”) an `Image` layer and several manually written `Text` layers

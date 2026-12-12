@@ -50,7 +50,7 @@ label <- fb %>%
                , border_color = "blue"
                ) %>%
   include_image(
-    value = "https://inkaverse.com/img/inkaverse.png"
+    value = system.file("img", "inkaverse.png", package = "huito")
     , size = c(2.1, 2.4)
     , position = c(1.2, 1.25)
     # , opts = list("image_scale(200)", "image_noise()")

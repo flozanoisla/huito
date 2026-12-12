@@ -73,7 +73,7 @@ opt <- list(size = size %>% paste0(collapse = "*")
   tibble::enframe(name = "option") %>%
   dplyr::mutate(element = "label") %>%
   dplyr::mutate(type = "template") %>%
-  dplyr::select(.data$element, .data$type, dplyr::everything()) %>%
+  dplyr::select("element", "type", dplyr::everything()) %>%
   dplyr::mutate(nlayer = 0)
 
 # result ------------------------------------------------------------------

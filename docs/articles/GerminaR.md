@@ -33,7 +33,7 @@ label <- label_layout(size = c(5.08, 5.08)
                       , border_width = 0
                       , background = "#b1d842"
                       ) %>% 
-  include_image(value = "https://huito.inkaverse.com/img/germinar.png"
+  include_image(value = system.file("img", "germinar.png", package = "huito")
                 , size = c(5.5, 5.5)
                 , position = c(2.55, 1.26)
                 , opts = list('image_transparent("white")'

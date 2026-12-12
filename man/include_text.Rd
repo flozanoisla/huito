@@ -15,7 +15,8 @@ include_text(
   type = "static",
   color = NA,
   angle = 0,
-  opts = NA
+  opts = NA,
+  max_width = NA
 )
 }
 \arguments{
@@ -40,6 +41,10 @@ include_text(
 \item{angle}{angle of the text}
 
 \item{opts}{list arguments from draw_label()}
+
+\item{max_width}{maximum text width in label units. When the text is wider,
+the font size is reduced so it fits; useful for long dynamic values
+(numeric: NA, no limit)}
 }
 \value{
 data frame

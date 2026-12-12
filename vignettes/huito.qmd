@@ -18,7 +18,18 @@ editor_options:
 ---
 
 ```{r setup, include = FALSE}
-source("https://raw.githubusercontent.com/flozanoisla/inti/master/pkgdown/favicon/docs.r")
+library(huito)
+library(knitr)
+opts_chunk$set(fig.align = "center", out.width = "98%")
+options(OutDec = ".", scipen = 99)
+
+# the background image is large and stays online: skip the code if it is not reachable
+online <- tryCatch({
+  utils::download.file("https://huito.inkaverse.com/img/shipibo.png"
+                       , tempfile(fileext = ".png"), mode = "wb", quiet = TRUE)
+  TRUE
+}, error = function(e) FALSE, warning = function(w) FALSE)
+knitr::opts_chunk$set(eval = online)
 ```
 
 Details and examples of more stickers you can find in the following link: <https://github.com/GuangchuangYu/hexSticker>
@@ -67,7 +78,7 @@ label <- label_layout(size = c(5.08, 5.08)
                , color = "#4774b8"
                , font = font[1]
                ) %>%
-  include_image(value = "https://huito.inkaverse.com/img/huito_fruit.png"
+  include_image(value = system.file("img", "huito_fruit.png", package = "huito")
                 , size = c(1.3, 1.3) 
                 , position = c(4.06, 2.6)
                 ) %>%

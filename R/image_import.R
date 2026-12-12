@@ -56,7 +56,7 @@ image_import <- function(image
   img_opts <- c(imgtype, opts) %>% 
     stats::na.omit(.) %>% 
     tibble::enframe() %>% 
-    dplyr::select(.data$value) %>% 
+    dplyr::select("value") %>% 
     tibble::deframe() %>% 
     paste0(collapse = " %>% ")
   

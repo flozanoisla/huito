@@ -14,8 +14,14 @@
 #' @param dpi Output resolution in dots per inch for rasterized elements
 #' @param rasterize Rasterize the entire label before exporting to PDF
 #'   (logical: FALSE)
+#' @param format Output format in complete mode: "pdf", "png" (one image per
+#'   page) or "zpl" (Zebra thermal printers, one label per ZPL block; use the
+#'   printer resolution as `dpi`, e.g. 203 or 300) (string: "pdf")
+#' @param template Sheet template from [label_template()]. Places each label
+#'   at the exact position of a commercial label sheet; `paper` and `margin`
+#'   are then ignored (list: NULL)
 #'
-#' @return pdf
+#' @return Path of the output file (complete mode)
 #'
 #' @import ggplot2
 #' @importFrom sysfonts font_add_google
@@ -38,7 +44,7 @@
 #'              , border_color = "blue"
 #'              ) %>%
 #'   include_image(
-#'     value = "https://inkaverse.com/img/inkaverse.png"
+#'     value = system.file("img", "inkaverse.png", package = "huito")
 #'     , size = c(2.2, 2.4)
 #'     , position = c(1.2, 1.25)
 #'     #, opts = list("image_rotate(0)", "image_charcoal()")
@@ -87,6 +93,8 @@ label_print <- function(label
                         , nlabels = NA
                         , dpi = 300
                         , rasterize = FALSE
+                        , format = "pdf"
+                        , template = NULL
 ) {
   
   if (FALSE) {
@@ -107,6 +115,12 @@ label_print <- function(label
   # args ------------------------------------------------------------------
   
   mode <- match.arg(mode, c("complete", "sample", "preview"))
+
+  format <- match.arg(tolower(format), c("pdf", "png", "zpl"))
+
+  if (!is.null(template) && !inherits(template, "huito_template")) {
+    template <- label_template(template)
+  }
   
   dpi <- if(any(is.null(dpi)) || any(is.na(dpi)) || any(dpi == "")) {
     300
@@ -177,7 +191,7 @@ label_print <- function(label
   info <- fb %>%
     dplyr::mutate(nlabel = row.names(.)) %>%
     dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) %>%
-    tidyr::pivot_longer(!.data$nlabel
+    tidyr::pivot_longer(!"nlabel"
                         , names_to = "row"
                         , values_to = "info") 
   
@@ -186,8 +200,8 @@ label_print <- function(label
       .data$element %in% "label" ~ "0-99"
       , TRUE ~ as.character(.data$nlayer)
     )) %>%  
-    tidyr::separate_rows(.data$nlayer, sep = "-") %>% 
-    dplyr::rename(class = .data$element) %>% 
+    tidyr::separate_rows("nlayer", sep = "-") %>% 
+    dplyr::rename(class = "element") %>% 
     dplyr::mutate(type = dplyr::case_when(
       .data$value %in% info$row ~ "dynamic"
       , TRUE ~ "static"
@@ -196,13 +210,13 @@ label_print <- function(label
       .data$option %in% "value" ~ as.character(.data$value)
       , .data$class %in% "label" ~ "template"
     )) %>% 
-    tidyr::fill(.data$row)
+    tidyr::fill("row")
   
   # -------------------------------------------------------------------------
   
   label_opts <- opts %>% 
     dplyr::filter(.data$nlayer %in% 0) %>% 
-    dplyr::select(.data$option, .data$value) %>% 
+    dplyr::select("option", "value") %>% 
     tibble::deframe()
   
   label_dimension <- label_opts$size %>% 
@@ -216,11 +230,11 @@ label_print <- function(label
   
   dynamic <- opts %>% 
     dplyr::filter(.data$type %in% "dynamic") %>% 
-    dplyr::select(!.data$row) %>% 
-    dplyr::rename(row = .data$value) %>% 
+    dplyr::select(!"row") %>% 
+    dplyr::rename(row = "value") %>% 
     merge(info, ., by.y = "row") %>% 
-    dplyr::rename(value = .data$info) %>% 
-    dplyr::select(.data$class, .data$nlabel, .data$nlayer, .data$type, .data$option, .data$value) %>% 
+    dplyr::rename(value = "info") %>% 
+    dplyr::select("class", "nlabel", "nlayer", "type", "option", "value") %>% 
     dplyr::arrange(.data$nlabel, .data$nlayer) %>% 
     dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) %>% 
     tibble::tibble()
@@ -228,7 +242,7 @@ label_print <- function(label
   static <- opts %>% 
     dplyr::filter(.data$type %in% "static") %>% 
     data.frame(., nlabel = rep(1:nlabels, ea = NROW(.))) %>% 
-    dplyr::select(.data$class, .data$nlabel, .data$nlayer, .data$type, .data$option, .data$value) %>% 
+    dplyr::select("class", "nlabel", "nlayer", "type", "option", "value") %>% 
     dplyr::mutate(dplyr::across(dplyr::everything(), as.character)) 
   
   cols <- c(value = NA_real_
@@ -242,16 +256,25 @@ label_print <- function(label
             , panel_size = NA_real_
             , prefix = NA_real_
             , opts = NA_real_
+            , code = NA_real_
+            , to = NA_real_
+            , linewidth = NA_real_
+            , linetype = NA_real_
+            , radius = NA_real_
+            , max_width = NA_real_
   )
   
   dt2label <- dplyr::bind_rows(dynamic, static) %>% 
-    dplyr::select(!.data$type) %>% 
-    dplyr::mutate(dplyr::across(.data$value, ~na_if(., "NA"))) %>% 
-    tidyr::pivot_wider(names_from = .data$option, values_from = .data$value) %>% 
+    dplyr::select(!"type") %>% 
+    dplyr::mutate(dplyr::across("value", ~na_if(., "NA"))) %>% 
+    tidyr::pivot_wider(names_from = "option", values_from = "value") %>% 
     dplyr::arrange(.data$nlabel, .data$nlayer) %>% 
     tibble::add_column(!!!cols[!names(cols) %in% names(.)]) %>% 
-    tidyr::separate(.data$position, c("X", "Y"), remove = F, sep = "[*]", fill = 'right') %>%
-    tidyr::separate(.data$size, c("W", "H"), remove = F, sep = "[*]", fill = 'right') %>% 
+    tidyr::separate("position", c("X", "Y"), remove = F, sep = "[*]", fill = 'right') %>%
+    tidyr::separate("size", c("W", "H"), remove = F, sep = "[*]", fill = 'right') %>% 
+    tidyr::separate("to", c("X2", "Y2"), remove = F, sep = "[*]", fill = 'right') %>% 
+    dplyr::mutate(code = dplyr::coalesce(as.character(.data$code), "qr")) %>% 
+    dplyr::mutate(max_width = suppressWarnings(as.numeric(.data$max_width))) %>% 
     dplyr::mutate(border_width = dplyr::case_when(
       .data$border_width %in% 0 & .data$class %in% "label" ~ "element_blank()"
       , .data$border_width > 0 & .data$class %in% "label" ~ paste0("element_rect(fill = NA, colour = , '", .data$border_color ,"'"
@@ -284,7 +307,15 @@ label_print <- function(label
                                          , ", list(label = '", paste0(.data$prefix,.data$value), "'"
                                          , ", x = ", .data$X
                                          , ", y = ", .data$Y
-                                         , ", size = ", .data$size
+                                         , ", size = ", dplyr::if_else(
+                                           is.na(.data$max_width)
+                                           , as.character(.data$size)
+                                           , paste0("text_fit('", paste0(.data$prefix, .data$value), "'"
+                                                    , ", size = ", .data$size
+                                                    , ", max_width = ", .data$max_width
+                                                    , ", font = '", .data$font, "'"
+                                                    , ", fontface = '", .data$fontface, "'"
+                                                    , ", units = '", label_opts$units, "')"))
                                          , ", angle = ", .data$angle
                                          , ", fontfamily = '", .data$font, "'"
                                          , ", fontface = '", .data$fontface, "'"
@@ -292,7 +323,9 @@ label_print <- function(label
                                          , ", ", .data$opts
                                          , "))")
       
-      , .data$class %in% "barcode" ~ paste0("cowplot::draw_plot(barcode_qr(",  "'", .data$value , "'", ")"
+      , .data$class %in% "barcode" ~ paste0("cowplot::draw_plot(barcode_", .data$code
+                                            , "('", .data$value , "'"
+                                            , ", color = '", .data$color, "')"
                                             , ", x =", X, ", y =", Y
                                             , ", width =", W, ", height =", H
                                             , ", halign = 0.5, valign = 0.5"
@@ -313,6 +346,29 @@ label_print <- function(label
                                           , ", hjust = 0.5, vjust = 0.5"
                                           , ")")
       
+      , .data$class %in% "line" ~ paste0("cowplot::draw_grob(grid::segmentsGrob("
+                                         , "x0 = ", .data$X, " / ", label_dimension[1]
+                                         , ", y0 = ", .data$Y, " / ", label_dimension[2]
+                                         , ", x1 = ", .data$X2, " / ", label_dimension[1]
+                                         , ", y1 = ", .data$Y2, " / ", label_dimension[2]
+                                         , ", gp = grid::gpar(col = '", .data$color, "'"
+                                         , ", lwd = ", .data$linewidth, " * ggplot2::.pt"
+                                         , ", lty = '", .data$linetype, "'"
+                                         , ", lineend = 'butt'))"
+                                         , ", x = 0, y = 0"
+                                         , ", width = ", label_dimension[1]
+                                         , ", height = ", label_dimension[2], ")")
+
+      , .data$class %in% "box" ~ paste0("cowplot::draw_grob(grid::roundrectGrob("
+                                        , "r = grid::unit(", .data$radius, ", 'snpc')"
+                                        , ", gp = grid::gpar(fill = '", .data$color, "'"
+                                        , ", col = '", .data$border_color, "'"
+                                        , ", lwd = ", .data$linewidth, " * ggplot2::.pt"
+                                        , ", lty = '", .data$linetype, "'))"
+                                        , ", x = ", .data$X, ", y = ", .data$Y
+                                        , ", width = ", .data$W, ", height = ", .data$H
+                                        , ", hjust = 0.5, vjust = 0.5)")
+
       , .data$class %in% "shape" ~ paste0("cowplot::draw_plot(huito::shape_"
                                           , .data$value
                                           , "(size = ", .data$size
@@ -329,10 +385,10 @@ label_print <- function(label
                                           , ", hjust = 0.5, vjust = 0.5"
                                           , ")")
     )) %>%
-    dplyr::select(.data$nlayer, .data$nlabel, .data$layer) %>%
-    dplyr::mutate(dplyr::across(c(.data$nlayer, .data$nlabel), as.numeric)) %>%
+    dplyr::select("nlayer", "nlabel", "layer") %>%
+    dplyr::mutate(dplyr::across(c("nlayer", "nlabel"), as.numeric)) %>%
     dplyr::arrange(.data$nlayer, .data$nlabel, .by_group = T) %>% 
-    dplyr::select(!.data$nlayer) %>% 
+    dplyr::select(!"nlayer") %>% 
     replace(is.na(.), 0)
   
   # -------------------------------------------------------------------------
@@ -343,7 +399,7 @@ label_print <- function(label
     
     layers <- tolabel %>%
       dplyr::filter(.data$nlabel %in% c(0, 1)) %>%
-      dplyr::select(.data$layer) %>%
+      dplyr::select("layer") %>%
       tibble::deframe() %>%
       paste0(., collapse = " + ")
     
@@ -392,19 +448,12 @@ label_print <- function(label
   
   if (mode =="complete") {
     
-    label_width <- (margin[4] + label_dimension[1] + margin[2])
-    label_height <- (margin[1] + label_dimension[2] + margin[3])
-    
-    ncol <- (paper[1]/label_width) %>% trunc()
-    nrow <- (paper[2]/label_height) %>% trunc()
-    pages <- ceiling((nlabels/(ncol*nrow)))
-    
     label_list <- 1:nlabels %>%
       purrr::map(function(x) {
         
         layers <- tolabel %>%
           dplyr::filter(.data$nlabel %in% c(0, x)) %>%
-          dplyr::select(.data$layer) %>%
+          dplyr::select("layer") %>%
           tibble::deframe() %>%
           paste0(., collapse = " + ")
         
@@ -412,37 +461,104 @@ label_print <- function(label
         
       })
     
-    # -------------------------------------------------------------------------
+    out_base <- sub("\\.(pdf|png|zpl)$", "", filename, ignore.case = TRUE)
     
-    grids <- seq(from = 0, to = nlabels, by = ncol*nrow) %>% 
+    # zpl: one bitmap block per label -----------------------------------------
+    
+    if (format == "zpl") {
+      
+      label_width <- (margin[4] + label_dimension[1] + margin[2])
+      label_height <- (margin[1] + label_dimension[2] + margin[3])
+      
+      file_output <- paste0(out_base, ".zpl")
+      
+      label_list %>% 
+        purrr::map_chr(function(plot) {
+          zpl_label(plot
+                    , width = label_width
+                    , height = label_height
+                    , units = label_opts$units
+                    , dpi = dpi)
+        }) %>% 
+        writeLines(con = file_output, sep = "")
+      
+      showtext::showtext_auto(enable = FALSE)
+      
+      return(invisible(file_output))
+      
+    }
+    
+    # pages -------------------------------------------------------------------
+    
+    if (!is.null(template)) {
+      
+      tpl <- template_in_units(template, label_opts$units)
+      
+      if (any(abs(tpl$size - label_dimension) > 0.05)) {
+        warning("The label size (", paste(label_dimension, collapse = " x ")
+                , ") differs from the template label size ("
+                , paste(round(tpl$size, 2), collapse = " x "), ")", call. = FALSE)
+      }
+      
+      per_page <- tpl$ncol * tpl$nrow
+      
+    } else {
+      
+      label_width <- (margin[4] + label_dimension[1] + margin[2])
+      label_height <- (margin[1] + label_dimension[2] + margin[3])
+      
+      ncol <- (paper[1]/label_width) %>% trunc()
+      nrow <- (paper[2]/label_height) %>% trunc()
+      
+      if (ncol < 1 || nrow < 1) {
+        stop("The label (with margins) is bigger than the paper", call. = FALSE)
+      }
+      
+      per_page <- ncol * nrow
+      
+    }
+    
+    pages <- ceiling(nlabels/per_page)
+    
+    grids <- seq(from = 0, to = nlabels, by = per_page) %>% 
       utils::head(., pages)
     
-    file_output <- paste0(filename, ".pdf")
+    file_output <- paste0(out_base, ".pdf")
     
-    pdf <-1:length(grids) %>%
+    pdf <- 1:length(grids) %>%
       purrr::map(function(x) {
         
         ini <- grids[x] + 1
-        fin <- grids[x] + ncol*nrow
+        fin <- min(grids[x] + per_page, nlabels)
         
         plotlabs <- label_list[c(ini:fin)]
-        
-        labels <- cowplot::plot_grid(
-          plotlist = plotlabs
-          , ncol = ncol
-        )
         
         pdf_file <- file.path(
           tempdir()
           , "label" %>% paste0(., x,".pdf")
         )
         
-        ancho <- ncol*label_width
-        alto <- nrow*label_height
+        if (!is.null(template)) {
+          
+          page <- template_page(plotlabs, tpl)
+          ancho <- tpl$paper[1]
+          alto <- tpl$paper[2]
+          
+        } else {
+          
+          page <- cowplot::plot_grid(
+            plotlist = plotlabs
+            , ncol = ncol
+            , nrow = nrow
+          )
+          ancho <- ncol*label_width
+          alto <- nrow*label_height
+          
+        }
         
         cowplot::ggsave2(
           filename = pdf_file
-          , plot = labels
+          , plot = page
           , units = label_opts$units
           , width = ancho
           , height = alto
@@ -463,6 +579,24 @@ label_print <- function(label
     }
     
     showtext::showtext_auto(enable = FALSE)
+    
+    if (format == "png") {
+      
+      png_files <- paste0(out_base, "-", seq_len(pages), ".png")
+      
+      for (i in seq_len(pages)) {
+        
+        pdftools::pdf_render_page(file_output, page = i, dpi = dpi) %>% 
+          magick::image_read() %>% 
+          magick::image_write(path = png_files[i], format = "png")
+        
+      }
+      
+      unlink(file_output)
+      
+      return(invisible(png_files))
+      
+    }
     
     path <- file_output
     

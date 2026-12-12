@@ -18,7 +18,10 @@ editor_options:
 ---
 
 ```{r setup, include = FALSE}
-source("https://raw.githubusercontent.com/flozanoisla/inti/master/pkgdown/favicon/docs.r")
+library(huito)
+library(knitr)
+opts_chunk$set(fig.align = "center", out.width = "98%")
+options(OutDec = ".", scipen = 99)
 ```
 
 More information from INKAVERSE project: <https://inkaverse.com/>

@@ -5,7 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Changelog"><meta property="og:image" content="http://huito.inkaverse.com/reference/figures/logo.png"><!-- Global site tag (gtag.js) - Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CL5C51WC87"></script><script>
+</script><script src="../lightswitch.js"></script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Changelog"><meta property="og:image" content="https://huito.inkaverse.com/reference/figures/logo.png"><!-- Global site tag (gtag.js) - Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-CL5C51WC87"></script><script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
@@ -33,10 +33,12 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-labels" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-qrcode fa-lg"></span> Labels</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-labels"><li><a class="dropdown-item" href="../articles/vertical.html">Vertical labels</a></li>
     <li><a class="dropdown-item" href="../articles/horizontal.html">Horizontal labels</a></li>
+    <li><a class="dropdown-item" href="../articles/sheets.html">Sheets, barcodes and printers</a></li>
   </ul></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-stickers" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true"><span class="fa fa-pencil-alt fa-lg"></span> stickers</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-stickers"><li><a class="dropdown-item" href="../articles/huito.html">Huito</a></li>
+    <li><a class="dropdown-item" href="../articles/huito-circle.html">Huito circle</a></li>
     <li><a class="dropdown-item" href="../articles/GerminaR.html">GerminaR</a></li>
     <li><a class="dropdown-item" href="../articles/inkaverse.html">Inkaverse</a></li>
   </ul></li>
@@ -63,7 +65,27 @@
 <ul><li>Fixed broken image URLs in examples and vignettes after the GitHub username change (<code>Flavjack</code> -&gt; <code>flozanoisla</code>).</li>
 <li>Updated repository, bug report and sponsor links to <a href="https://github.com/flozanoisla/huito" class="external-link uri">https://github.com/flozanoisla/huito</a>.</li>
 <li>Updated the Tocapu vignette with the new app features (Label/Sticker modes, huito examples, interactive canvas, hexagon frame and PNG export) and new screenshots.</li>
+</ul><div class="section level3">
+<h3 id="new-features-0-2-9">New features<a class="anchor" aria-label="anchor" href="#new-features-0-2-9"></a></h3>
+<ul><li>New <code><a href="../reference/barcode_code128.html">barcode_code128()</a></code> for linear Code 128 barcodes; <code><a href="../reference/include_barcode.html">include_barcode()</a></code> gains <code>code = "code128"</code> (default <code>"qr"</code>). The barcode <code>color</code> is now applied when printing.</li>
+<li>New <code><a href="../reference/shape_circle.html">shape_circle()</a></code>: <code>include_shape(value = "circle")</code> makes round stickers, with the same border, background and panel options as the hexagon.</li>
+<li>New <code><a href="../reference/include_line.html">include_line()</a></code> to draw straight lines (e.g. section dividers) and <code><a href="../reference/include_box.html">include_box()</a></code> for rectangles with optional rounded corners and background.</li>
+<li>
+<code><a href="../reference/include_text.html">include_text()</a></code> gains <code>max_width</code>: long texts are shrunk to fit that width.</li>
+<li>New <code><a href="../reference/label_template.html">label_template()</a></code> with commercial label sheets (Avery L7160, L7163, L7651, L7173, 5160, 5163, 5167) or custom sheets; <code>label_print(template = ...)</code> places each label at its exact position on the sheet.</li>
+<li>
+<code><a href="../reference/label_print.html">label_print()</a></code> gains <code>format = "png"</code> (one image per page) and <code>format = "zpl"</code> (Zebra thermal printers).</li>
+<li>New <code><a href="../reference/label_save.html">label_save()</a></code> and <code><a href="../reference/label_load.html">label_load()</a></code> to save and reuse label designs as JSON. <code><a href="../reference/label_load.html">label_load()</a></code> also opens designs exported from the Tocapu app.</li>
+<li>New <code><a href="../reference/huito_app.html">huito_app()</a></code> to open the Tocapu app.</li>
 </ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-and-improvements-0-2-9">Bug fixes and improvements<a class="anchor" aria-label="anchor" href="#bug-fixes-and-improvements-0-2-9"></a></h3>
+<ul><li>In complete mode the last page keeps the label size when it has fewer labels than a full page.</li>
+<li>Removed deprecated ggplot2 (<code><a href="https://ggplot2.tidyverse.org/reference/aes_.html" class="external-link">aes_()</a></code>, <code>size</code> for lines) and tidyselect (<code>.data$</code> in selections) usage.</li>
+<li>Added unit tests (testthat).</li>
+<li>GitHub Actions updated to r-lib/actions v2; fixed the Windows vignette build.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.8" id="huito-028">huito 0.2.8<a class="anchor" aria-label="anchor" href="#huito-028"></a></h2><p class="text-muted">CRAN release: 2026-09-30</p>
 <ul><li>CRAN comments</li>

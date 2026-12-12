@@ -20,7 +20,7 @@
 #'
 #' label <- label_layout(size = c(10, 2.5), border_color = "blue") %>%
 #'   include_image(
-#'     value = "https://inkaverse.com/img/inkaverse.png"
+#'     value = system.file("img", "inkaverse.png", package = "huito")
 #'     , size = c(2.4, 2.4)
 #'     , position = c(1.2, 1.25)
 #'     )
@@ -103,7 +103,7 @@ include_image <- function(label
     tibble::enframe(name = "option") %>%
     dplyr::mutate(element = "image") %>%
     dplyr::mutate(type = type) %>%
-    dplyr::select(.data$element, type, dplyr::everything()) %>%
+    dplyr::select("element", "type", dplyr::everything()) %>%
     dplyr::bind_rows(label$opts, .) %>%
     dplyr::mutate(nlayer = dplyr::case_when(
       is.na(nlayer) ~ length(unique(nlayer)) - 1

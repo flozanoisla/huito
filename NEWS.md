@@ -4,6 +4,24 @@
 - Updated repository, bug report and sponsor links to <https://github.com/flozanoisla/huito>.
 - Updated the Tocapu vignette with the new app features (Label/Sticker modes, huito examples, interactive canvas, hexagon frame and PNG export) and new screenshots.
 
+## New features
+
+- New `barcode_code128()` for linear Code 128 barcodes; `include_barcode()` gains `code = "code128"` (default `"qr"`). The barcode `color` is now applied when printing.
+- New `shape_circle()`: `include_shape(value = "circle")` makes round stickers, with the same border, background and panel options as the hexagon.
+- New `include_line()` to draw straight lines (e.g. section dividers) and `include_box()` for rectangles with optional rounded corners and background.
+- `include_text()` gains `max_width`: long texts are shrunk to fit that width.
+- New `label_template()` with commercial label sheets (Avery L7160, L7163, L7651, L7173, 5160, 5163, 5167) or custom sheets; `label_print(template = ...)` places each label at its exact position on the sheet.
+- `label_print()` gains `format = "png"` (one image per page) and `format = "zpl"` (Zebra thermal printers).
+- New `label_save()` and `label_load()` to save and reuse label designs as JSON. `label_load()` also opens designs exported from the Tocapu app.
+- New `huito_app()` to open the Tocapu app.
+
+## Bug fixes and improvements
+
+- In complete mode the last page keeps the label size when it has fewer labels than a full page.
+- Removed deprecated ggplot2 (`aes_()`, `size` for lines) and tidyselect (`.data$` in selections) usage.
+- Added unit tests (testthat).
+- GitHub Actions updated to r-lib/actions v2; fixed the Windows vignette build.
+
 # huito 0.2.8
 
 - CRAN comments

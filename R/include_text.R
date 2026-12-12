@@ -13,6 +13,9 @@
 #' @param value column or string
 #' @param angle angle of the text
 #' @param opts list arguments from draw_label()
+#' @param max_width maximum text width in label units. When the text is wider,
+#'   the font size is reduced so it fits; useful for long dynamic values
+#'   (numeric: NA, no limit)
 #'
 #' @return data frame
 #'
@@ -30,6 +33,7 @@ include_text <- function(label
                          , color = NA
                          , angle = 0
                          , opts = NA
+                         , max_width = NA
                          ) {
 
   # test --------------------------------------------------------------------
@@ -109,11 +113,12 @@ include_text <- function(label
               , color = color
               , angle = angle
               , opts = opts 
+              , max_width = max_width
               ) %>%
     tibble::enframe(name = "option") %>%
     dplyr::mutate(element = "text") %>%
     dplyr::mutate(type = type) %>%
-    dplyr::select(.data$element, type, dplyr::everything()) %>%
+    dplyr::select("element", "type", dplyr::everything()) %>%
     dplyr::bind_rows(label$opts, .) %>%
     dplyr::mutate(nlayer = dplyr::case_when(
       is.na(nlayer) ~ length(unique(nlayer)) - 1

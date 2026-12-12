@@ -1,0 +1,133 @@
+---
+title: Sheets, barcodes and printers
+description: >
+  Label sheets, Code 128 barcodes, lines and boxes, round stickers, export formats and saved designs.
+vignette: >
+  %\VignetteIndexEntry{Sheets, barcodes and printers}
+  %\VignetteEncoding{UTF-8}
+  %\VignetteEngine{quarto::html}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+    echo: true
+    warning: false
+    message: false
+editor_options:
+  chunk_output_type: console
+---
+
+```{r setup}
+#| include: false
+library(huito)
+library(knitr)
+opts_chunk$set(fig.align = "center", out.width = "98%")
+options(OutDec = ".", scipen = 99)
+```
+
+This article shows the tools to print labels on commercial sheets and thermal printers, and the new layers to build them. All the examples work without internet.
+
+```{r}
+library(huito)
+
+fb <- fieldbook
+```
+
+# Code 128 barcodes, lines and boxes
+
+Besides QR codes, `include_barcode(code = "code128")` draws linear barcodes, read by most handheld scanners. `include_box()` adds a frame or a colored area and `include_line()` a divider. With `max_width`, long texts shrink to fit the label.
+
+```{r}
+label <- fb %>%
+  label_layout(size = c(6.35, 3.81)
+               , border_color = "grey80"
+               ) %>%
+  include_box(position = c(3.175, 1.905)
+              , size = c(6.0, 3.5)
+              , radius = 0.1
+              , background = "white"
+              ) %>%
+  include_text(value = "genotypes"
+               , position = c(3.175, 2.85)
+               , size = 18
+               , fontface = "bold"
+               , max_width = 5.4
+               ) %>%
+  include_line(from = c(0.4, 2.25)
+               , to = c(5.95, 2.25)
+               , linetype = "dashed"
+               ) %>%
+  include_barcode(value = "barcode"
+                  , code = "code128"
+                  , size = c(5.6, 1.1)
+                  , position = c(3.175, 1.35)
+                  ) %>%
+  include_text(value = "barcode"
+               , position = c(3.175, 0.5)
+               , size = 6
+               )
+
+label %>% label_print(mode = "preview")
+```
+
+# Label sheets
+
+`label_template()` lists the commercial sheets included in the package. With `label_print(template = ...)` each label is placed at its exact position on the sheet.
+
+```{r}
+label_template()
+```
+
+```{r}
+label_template("L7160")
+```
+
+```{r}
+#| eval: false
+
+label %>%
+  label_print(mode = "complete"
+              , filename = "labels-L7160"
+              , template = "L7160"
+              )
+```
+
+For other sheets, give the measures (in cm) of your own sheet:
+
+```{r}
+label_template(size = c(4.5, 2.5), ncol = 4, nrow = 10, hgap = 0.25)
+```
+
+> Print a first page on plain paper and hold it against a sheet: printers can shift the page a few millimeters.
+
+# Export formats
+
+In complete mode, `label_print()` exports PDF (default), PNG images or ZPL code for Zebra thermal printers. For ZPL, use the printer resolution as `dpi` (203 or 300).
+
+```{r}
+#| eval: false
+
+# one PNG per page
+label %>% label_print(mode = "complete", filename = "labels", format = "png")
+
+# Zebra printers: one ZPL block per label
+label %>% label_print(mode = "complete", filename = "labels", format = "zpl", dpi = 203)
+```
+
+# Round stickers
+
+`include_shape(value = "circle")` makes round stickers, with the same options as the hexagon. See the [round huito sticker](huito-circle.html).
+
+# Save and load designs
+
+`label_save()` keeps the design (and its data) in a JSON file; `label_load()` brings it back. `label_load()` also opens the designs exported from the [Tocapu app](https://vyxugo.shinyapps.io/tocapu/) (`huito_app()`).
+
+```{r}
+file <- tempfile(fileext = ".json")
+
+label_save(label, file)
+
+label2 <- label_load(file)
+
+identical(label$opts, label2$opts)
+```

@@ -15,7 +15,9 @@ label_print(
   smpres = 200,
   nlabels = NA,
   dpi = 300,
-  rasterize = FALSE
+  rasterize = FALSE,
+  format = "pdf",
+  template = NULL
 )
 }
 \arguments{
@@ -41,9 +43,17 @@ label_print(
 
 \item{rasterize}{Rasterize the entire label before exporting to PDF
 (logical: FALSE)}
+
+\item{format}{Output format in complete mode: "pdf", "png" (one image per
+page) or "zpl" (Zebra thermal printers, one label per ZPL block; use the
+printer resolution as \code{dpi}, e.g. 203 or 300) (string: "pdf")}
+
+\item{template}{Sheet template from \code{\link[=label_template]{label_template()}}. Places each label
+at the exact position of a commercial label sheet; \code{paper} and \code{margin}
+are then ignored (list: NULL)}
 }
 \value{
-pdf
+Path of the output file (complete mode)
 }
 \description{
 Generate labels based in a data frame
@@ -59,7 +69,7 @@ label <- fb \%>\%
              , border_color = "blue"
              ) \%>\%
   include_image(
-    value = "https://inkaverse.com/img/inkaverse.png"
+    value = system.file("img", "inkaverse.png", package = "huito")
     , size = c(2.2, 2.4)
     , position = c(1.2, 1.25)
     #, opts = list("image_rotate(0)", "image_charcoal()")

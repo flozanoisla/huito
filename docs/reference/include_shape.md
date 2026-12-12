@@ -27,7 +27,7 @@ include_shape(
 
 - value:
 
-  type of shape (string: "hexagon")
+  type of shape: "hexagon" or "circle" (string: "hexagon")
 
 - size:
 
@@ -85,18 +85,19 @@ label <- label_layout(data = NA
                )
                
 label %>% label_print("sample")
-#> Warning: The `size` argument of `element_rect()` is deprecated as of ggplot2 3.4.0.
-#> ℹ Please use the `linewidth` argument instead.
-#> ℹ The deprecated feature was likely used in the huito package.
-#>   Please report the issue at <https://github.com/flozanoisla/huito/issues>.
-#> Warning: `aes_()` was deprecated in ggplot2 3.0.0.
-#> ℹ Please use tidy evaluation idioms with `aes()`
-#> ℹ The deprecated feature was likely used in the huito package.
-#>   Please report the issue at <https://github.com/flozanoisla/huito/issues>.
-#> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-#> ℹ Please use `linewidth` instead.
-#> ℹ The deprecated feature was likely used in the huito package.
-#>   Please report the issue at <https://github.com/flozanoisla/huito/issues>.
+
+
+# round sticker
+sticker <- label_layout(size = c(5.08, 5.08)) %>%
+  include_shape(value = "circle"
+                , size = 5.08
+                , position = c(2.54, 2.54)
+                , border_width = 3
+                , panel_color = "blue"
+                ) %>%
+  include_text(value = "huito", position = c(2.54, 2.54), size = 24)
+
+sticker %>% label_print("sample")
 
 
 ts <- label$opts
