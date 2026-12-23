@@ -17,49 +17,55 @@ package](https://CRAN.R-project.org/package=magick)
 
 ## Package setup
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`huito`](https://huito.inkaverse.com/)`)`\
-\
-`font`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"Paytone One"``, ``"Permanent Marker"``)`\
-[`huito_fonts`](https://huito.inkaverse.com/reference/huito_fonts.md)`(``font``)`
+``` r
+
+library(huito)
+
+font <- c("Paytone One", "Permanent Marker")
+huito_fonts(font)
+```
 
 ## Sticker design
 
-\
-`label`` ``<-`` `[`label_layout`](https://huito.inkaverse.com/reference/label_layout.md)`(``size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5.08``, ``5.08``)`\
-`                      , border_width ``=`` ``0`\
-`                      , background ``=`` ``"#b1d842"`\
-`                      ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`include_image`](https://huito.inkaverse.com/reference/include_image.md)`(``value ``=`` `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"img"``, ``"germinar.png"``, package ``=`` ``"huito"``)`\
-`                , size ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5.5``, ``5.5``)`\
-`                , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.55``, ``1.26``)`\
-`                , opts ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``'image_transparent("white")'`\
-`                              , ``'image_modulate(brightness = 0)'``)`\
-`                ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`include_shape`](https://huito.inkaverse.com/reference/include_shape.md)`(``size ``=`` ``5.08`\
-`                , border_width ``=`` ``0`\
-`                , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.54``, ``2.54``)`\
-`                , panel_color ``=`` ``"blue"`\
-`                ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.md)`(``value ``=`` ``"GerminaR"`\
-`               , font ``=`` ``font``[``1``]`\
-`               , size ``=`` ``23`\
-`               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``2.54``, ``3.55``)`\
-`               , color ``=`` ``"#a64d79"`\
-`               ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`include_text`](https://huito.inkaverse.com/reference/include_text.md)`(``value ``=`` ``"inkaverse.com"`\
-`               , font ``=`` ``font``[``2``]`\
-`               , size ``=`` ``6`\
-`               , position ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``3.9``, ``0.96``)`\
-`               , angle ``=`` ``30`\
-`               , color ``=`` ``"white"`\
-`               ``)`
+``` r
+
+label <- label_layout(size = c(5.08, 5.08)
+                      , border_width = 0
+                      , background = "#b1d842"
+                      ) %>% 
+  include_image(value = system.file("img", "germinar.png", package = "huito")
+                , size = c(5.5, 5.5)
+                , position = c(2.55, 1.26)
+                , opts = list('image_transparent("white")'
+                              , 'image_modulate(brightness = 0)')
+                ) %>%
+  include_shape(size = 5.08
+                , border_width = 0
+                , position = c(2.54, 2.54)
+                , panel_color = "blue"
+                ) %>%
+  include_text(value = "GerminaR"
+               , font = font[1]
+               , size = 23
+               , position = c(2.54, 3.55)
+               , color = "#a64d79"
+               ) %>%
+  include_text(value = "inkaverse.com"
+               , font = font[2]
+               , size = 6
+               , position = c(3.9, 0.96)
+               , angle = 30
+               , color = "white"
+               )
+```
 
 ### Preview mode
 
-\
-`label`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`label_print`](https://huito.inkaverse.com/reference/label_print.md)`(``mode ``=`` ``"preview"``)`
+``` r
+
+label %>% 
+  label_print(mode = "preview")
+```
 
 ![](GerminaR_files/figure-html/unnamed-chunk-3-1.png)
 
@@ -67,30 +73,36 @@ package](https://CRAN.R-project.org/package=magick)
 
 The final file is exported in `pdf` format.
 
-\
-`sticker`` ``<-`` ``label`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`label_print`](https://huito.inkaverse.com/reference/label_print.md)`(``filename ``=`` ``"GerminaR"`\
-`              , margin ``=`` ``0`\
-`              , paper ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5.5``, ``5.5``)`\
-`              , mode ``=`` ``"complete"`\
-`              ``)`
+``` r
+
+sticker <- label %>%
+  label_print(filename = "GerminaR"
+              , margin = 0
+              , paper = c(5.5, 5.5)
+              , mode = "complete"
+              )
+```
 
 ## Transparent logo
 
 Import the image in pdf format and cut the border and make the
 `panel_color` transparent.
 
-\
-`sticker`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`image_read_pdf`](https://docs.ropensci.org/magick/reference/editing.html)`(``)``  `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`image_crop`](https://docs.ropensci.org/magick/reference/transform.html)`(``geometry ``=`` ``"600x600+40"``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`image_crop`](https://docs.ropensci.org/magick/reference/transform.html)`(``geometry ``=`` ``"560x600-40"``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`  `[`image_transparent`](https://docs.ropensci.org/magick/reference/color.html)`(``'blue'``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)` `\
-`  `[`image_write`](https://docs.ropensci.org/magick/reference/editing.html)`(``"GerminaR.png"``)`
+``` r
+
+sticker %>% 
+  image_read_pdf()  %>% 
+  image_crop(geometry = "600x600+40") %>%
+  image_crop(geometry = "560x600-40") %>%
+  image_transparent('blue') %>% 
+  image_write("GerminaR.png")
+```
 
 ### Final sticker result
 
-\
-`include_graphics``(``"GerminaR.png"``)`
+``` r
+
+include_graphics("GerminaR.png")
+```
 
 ![](GerminaR.png)

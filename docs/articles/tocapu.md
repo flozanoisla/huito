@@ -19,7 +19,8 @@ it.
 Demo
 
 [![Tocapu for
-R](tocapu-1.png "Tocapu")](https://tocapu.inkaverse.com/) Tocapu
+R](https://huito.inkaverse.com/img/tocapu-logo.png "Tocapu")](https://tocapu.inkaverse.com/)
+Tocapu
 
 ## App modules
 

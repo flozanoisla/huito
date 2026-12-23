@@ -1,6 +1,20 @@
 # Changelog
 
+## huito 0.3.0
+
+- New RStudio addin “Tocapu” to open the Tocapu app from the Addins
+  menu.
+- Tocapu has a new address: <https://tocapu.inkaverse.com/>. Updated
+  [`huito_app()`](https://huito.inkaverse.com/reference/huito_app.md)
+  and the documentation.
+- Extended the “Sheets, barcodes and printers” vignette: QR and Code 128
+  barcodes, minimum barcode width, sheet preview, round sticker and the
+  RStudio addin. The Code 128 example now uses a short identifier that
+  can be scanned.
+
 ## huito 0.2.9
+
+CRAN release: 2026-12-14
 
 - Fixed broken image URLs in examples and vignettes after the GitHub
   username change (`Flavjack` -\> `flozanoisla`).

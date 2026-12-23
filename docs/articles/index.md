@@ -29,8 +29,8 @@
 - [Sheets, barcodes and
   printers](https://huito.inkaverse.com/articles/sheets.md):
 
-  Label sheets, Code 128 barcodes, lines and boxes, round stickers,
-  export formats and saved designs.
+  QR and Code 128 barcodes, label sheets, lines and boxes, round
+  stickers, export formats and saved designs.
 
 - [Tocapu](https://huito.inkaverse.com/articles/tocapu.md):
 

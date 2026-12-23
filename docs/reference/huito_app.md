@@ -4,6 +4,7 @@ Open Tocapu, the web app to design huito labels and stickers without
 code: drag texts, images and QR codes on the label and export the
 design. Designs exported from Tocapu (.json) can be loaded with
 [`label_load()`](https://huito.inkaverse.com/reference/label_load.md).
+In RStudio, it is also available in the Addins menu as "Tocapu".
 
 ## Usage
 

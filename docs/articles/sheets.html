@@ -41,7 +41,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">huito</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.2.9</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -108,11 +108,92 @@
 <span></span>
 <span><span class="va">fb</span> <span class="op">&lt;-</span> <span class="va">fieldbook</span></span></code></pre></div>
 </div>
-<section class="section level2"><h2 id="code-128-barcodes-lines-and-boxes">Code 128 barcodes, lines and boxes<a class="anchor" aria-label="anchor" href="#code-128-barcodes-lines-and-boxes"></a>
+<section class="section level2"><h2 id="barcodes">Barcodes<a class="anchor" aria-label="anchor" href="#barcodes"></a>
 </h2>
-<p>Besides QR codes, <code>include_barcode(code = "code128")</code> draws linear barcodes, read by most handheld scanners. <code><a href="../reference/include_box.html">include_box()</a></code> adds a frame or a colored area and <code><a href="../reference/include_line.html">include_line()</a></code> a divider. With <code>max_width</code>, long texts shrink to fit the label.</p>
+<p><code><a href="../reference/include_barcode.html">include_barcode()</a></code> adds a barcode layer. The <code>value</code> is a column of the data (one code per label) or a fixed text (the same code in all the labels), and <code>code</code> is the type of barcode:</p>
+<table class="table caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th></th>
+<th>
+<code>code = "qr"</code> (default)</th>
+<th><code>code = "code128"</code></th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Shape</td>
+<td>Square</td>
+<td>Long and low</td>
+</tr>
+<tr class="even">
+<td>Reader</td>
+<td>Phone camera or 2D scanner</td>
+<td>Also the 1D handheld scanners</td>
+</tr>
+<tr class="odd">
+<td>Text</td>
+<td>Any text, including URLs</td>
+<td>Printable ASCII characters (no accents or ñ)</td>
+</tr>
+<tr class="even">
+<td>Long texts</td>
+<td>Yes</td>
+<td>No: the barcode grows with each character</td>
+</tr>
+</tbody>
+</table>
+<section class="level2"><h3 id="qr-codes">QR codes<a class="anchor" aria-label="anchor" href="#qr-codes"></a>
+</h3>
+<p>QR codes keep long identifiers in a small space, such as the <code>barcode</code> column of the fieldbook:</p>
 <div class="cell" data-layout-align="center">
 <div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fb</span><span class="op">$</span><span class="va">barcode</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] "HUITO_101_1_irrigated_choclito"</span></span>
+<span></span>
+<span><span class="va">fb</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/label_layout.html">label_layout</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">6.35</span>, <span class="fl">3.81</span><span class="op">)</span></span>
+<span>               , border_color <span class="op">=</span> <span class="st">"grey80"</span></span>
+<span>               <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/include_barcode.html">include_barcode</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"barcode"</span></span>
+<span>                  , size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.8</span>, <span class="fl">2.8</span><span class="op">)</span></span>
+<span>                  , position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1.7</span>, <span class="fl">1.905</span><span class="op">)</span></span>
+<span>                  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/include_text.html">include_text</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"plots"</span></span>
+<span>               , prefix <span class="op">=</span> <span class="st">"Plot: "</span></span>
+<span>               , position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.6</span>, <span class="fl">2.4</span><span class="op">)</span></span>
+<span>               , size <span class="op">=</span> <span class="fl">14</span></span>
+<span>               <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/include_text.html">include_text</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"genotypes"</span></span>
+<span>               , position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.6</span>, <span class="fl">1.4</span><span class="op">)</span></span>
+<span>               , size <span class="op">=</span> <span class="fl">14</span></span>
+<span>               , max_width <span class="op">=</span> <span class="fl">2.8</span></span>
+<span>               <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"preview"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="sheets_files/figure-html/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center" style="width:98.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section class="level2"><h3 id="code-128">Code 128<a class="anchor" aria-label="anchor" href="#code-128"></a>
+</h3>
+<p>Linear barcodes work better with short identifiers. Here, a new column with the plot number:</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">fb</span> <span class="op">&lt;-</span> <span class="va">fb</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"HUITO-"</span>, <span class="va">plots</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">fb</span><span class="op">$</span><span class="va">id</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">]</span></span>
+<span><span class="co">#&gt; [1] "HUITO-101" "HUITO-102" "HUITO-103"</span></span></code></pre></div>
+</div>
+<p><code><a href="../reference/include_box.html">include_box()</a></code> adds a frame or a colored area and <code><a href="../reference/include_line.html">include_line()</a></code> a divider. With <code>max_width</code>, long texts shrink to fit the label.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">label</span> <span class="op">&lt;-</span> <span class="va">fb</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/label_layout.html">label_layout</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">6.35</span>, <span class="fl">3.81</span><span class="op">)</span></span>
 <span>               , border_color <span class="op">=</span> <span class="st">"grey80"</span></span>
@@ -132,29 +213,66 @@
 <span>               , to <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5.95</span>, <span class="fl">2.25</span><span class="op">)</span></span>
 <span>               , linetype <span class="op">=</span> <span class="st">"dashed"</span></span>
 <span>               <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/include_barcode.html">include_barcode</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"barcode"</span></span>
+<span>  <span class="fu"><a href="../reference/include_barcode.html">include_barcode</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"id"</span></span>
 <span>                  , code <span class="op">=</span> <span class="st">"code128"</span></span>
 <span>                  , size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5.6</span>, <span class="fl">1.1</span><span class="op">)</span></span>
 <span>                  , position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3.175</span>, <span class="fl">1.35</span><span class="op">)</span></span>
 <span>                  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu"><a href="../reference/include_text.html">include_text</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"barcode"</span></span>
+<span>  <span class="fu"><a href="../reference/include_text.html">include_text</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"id"</span></span>
 <span>               , position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3.175</span>, <span class="fl">0.5</span><span class="op">)</span></span>
-<span>               , size <span class="op">=</span> <span class="fl">6</span></span>
+<span>               , size <span class="op">=</span> <span class="fl">8</span></span>
 <span>               <span class="op">)</span></span>
 <span></span>
 <span><span class="va">label</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"preview"</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
-<figure><p><img src="sheets_files/figure-html/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center" style="width:98.0%"></p>
+<figure><p><img src="sheets_files/figure-html/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" style="width:98.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-</section><section class="section level2"><h2 id="label-sheets">Label sheets<a class="anchor" aria-label="anchor" href="#label-sheets"></a>
+</section><section class="level2"><h3 id="width-of-a-code-128-barcode">Width of a Code 128 barcode<a class="anchor" aria-label="anchor" href="#width-of-a-code-128-barcode"></a>
+</h3>
+<p>If the bars are too thin, the barcode is printed but it can not be scanned. As a guide, use at least 0.25 mm for the narrowest bar (2 dots in a 203 dpi printer). This function gives the minimum width (in cm) for a text, including the white margins:</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">code128_width</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">text</span>, <span class="va">bar</span> <span class="op">=</span> <span class="fl">0.025</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nchar</a></span><span class="op">(</span><span class="va">text</span><span class="op">)</span></span>
+<span>  <span class="co"># an even number of digits (4 or more) uses half of the space</span></span>
+<span>  <span class="va">compact</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html" class="external-link">grepl</a></span><span class="op">(</span><span class="st">"^[0-9]+$"</span>, <span class="va">text</span><span class="op">)</span> <span class="op">&amp;</span> <span class="va">n</span> <span class="op">&gt;=</span> <span class="fl">4</span> <span class="op">&amp;</span> <span class="va">n</span> <span class="op"><a href="https://rdrr.io/r/base/Arithmetic.html" class="external-link">%%</a></span> <span class="fl">2</span> <span class="op">==</span> <span class="fl">0</span></span>
+<span>  <span class="va">symbols</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">compact</span>, <span class="va">n</span> <span class="op">/</span> <span class="fl">2</span>, <span class="va">n</span><span class="op">)</span></span>
+<span>  <span class="op">(</span><span class="fl">11</span> <span class="op">*</span> <span class="va">symbols</span> <span class="op">+</span> <span class="fl">55</span><span class="op">)</span> <span class="op">*</span> <span class="va">bar</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="fu">code128_width</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"HUITO-101"</span>, <span class="st">"20250101"</span>, <span class="va">fb</span><span class="op">$</span><span class="va">barcode</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 3.850 2.475 9.625</span></span></code></pre></div>
+</div>
+<p>The short identifier fits in the 5.6 cm of the label, but the <code>barcode</code> column needs almost 10 cm: use a QR code for it.</p>
+<blockquote>
+<p>Keep the bars dark on a light background, and scan a printed label before printing all of them.</p>
+</blockquote>
+</section><section class="level2"><h3 id="barcodes-as-plots">Barcodes as plots<a class="anchor" aria-label="anchor" href="#barcodes-as-plots"></a>
+</h3>
+<p><code><a href="../reference/barcode_qr.html">barcode_qr()</a></code> and <code><a href="../reference/barcode_code128.html">barcode_code128()</a></code> return the barcode as a <code>ggplot2</code> object, to use it outside of a label. In <code><a href="../reference/barcode_qr.html">barcode_qr()</a></code>, <code>ecl</code> is the error correction level: <code>"L"</code>, <code>"M"</code>, <code>"Q"</code> or <code>"H"</code> (default). Higher levels resist more damage, but the code has more and smaller modules.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://wilkelab.org/cowplot/reference/plot_grid.html" class="external-link">plot_grid</a></span><span class="op">(</span><span class="fu"><a href="../reference/barcode_qr.html">barcode_qr</a></span><span class="op">(</span><span class="st">"HUITO-101"</span>, ecl <span class="op">=</span> <span class="st">"M"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html" class="external-link">coord_fixed</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>          , <span class="fu"><a href="../reference/barcode_code128.html">barcode_code128</a></span><span class="op">(</span><span class="st">"HUITO-101"</span><span class="op">)</span></span>
+<span>          , rel_widths <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span><span class="op">)</span></span>
+<span>          , scale <span class="op">=</span> <span class="fl">0.8</span></span>
+<span>          <span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="sheets_files/figure-html/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center" style="width:98.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section></section><section class="section level2"><h2 id="label-sheets">Label sheets<a class="anchor" aria-label="anchor" href="#label-sheets"></a>
 </h2>
 <p><code><a href="../reference/label_template.html">label_template()</a></code> lists the commercial sheets included in the package. With <code>label_print(template = ...)</code> each label is placed at its exact position on the sheet.</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/label_template.html">label_template</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    name                            description   width height ncol nrow</span></span>
 <span><span class="co">#&gt; 1 L7160     Avery A4, 21 labels 63.5 x 38.1 mm  6.3500   3.81    3    7</span></span>
@@ -174,7 +292,7 @@
 <span><span class="co">#&gt; 7       21.59        27.94 1.270 0.762000 0.76200    0</span></span></code></pre></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/label_template.html">label_template</a></span><span class="op">(</span><span class="st">"L7160"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;huito template: L7160 &gt;</span></span>
 <span><span class="co">#&gt;   label : 6.35 x 3.81 cm</span></span>
@@ -183,17 +301,27 @@
 <span><span class="co">#&gt;   top/left : 1.515 / 0.725 cm</span></span>
 <span><span class="co">#&gt;   gaps (h/v): 0.25 / 0 cm</span></span></code></pre></div>
 </div>
+<p>The label size must be the same as the template: here, 6.35 x 3.81 cm.</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">label</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"complete"</span></span>
 <span>              , filename <span class="op">=</span> <span class="st">"labels-L7160"</span></span>
 <span>              , template <span class="op">=</span> <span class="st">"L7160"</span></span>
 <span>              <span class="op">)</span></span></code></pre></div>
 </div>
+<p>The first page of the sheet:</p>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="sheets_files/figure-html/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+</div>
 <p>For other sheets, give the measures (in cm) of your own sheet:</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/label_template.html">label_template</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.5</span>, <span class="fl">2.5</span><span class="op">)</span>, ncol <span class="op">=</span> <span class="fl">4</span>, nrow <span class="op">=</span> <span class="fl">10</span>, hgap <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span></span>
 <span><span class="co">#&gt; &lt;huito template: custom &gt;</span></span>
 <span><span class="co">#&gt;   label : 4.5 x 2.5 cm</span></span>
@@ -202,37 +330,99 @@
 <span><span class="co">#&gt;   top/left : 2.35 / 1.125 cm</span></span>
 <span><span class="co">#&gt;   gaps (h/v): 0.25 / 0 cm</span></span></code></pre></div>
 </div>
+<p>Without a template, the labels fill the <code>paper</code> (A4 by default) with a <code>margin</code> around each one, ready to cut:</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">label</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"complete"</span></span>
+<span>              , filename <span class="op">=</span> <span class="st">"labels-A4"</span></span>
+<span>              , paper <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">21.0</span>, <span class="fl">29.7</span><span class="op">)</span></span>
+<span>              , margin <span class="op">=</span> <span class="fl">0.1</span></span>
+<span>              <span class="op">)</span></span></code></pre></div>
+</div>
 <blockquote>
 <p>Print a first page on plain paper and hold it against a sheet: printers can shift the page a few millimeters.</p>
 </blockquote>
 </section><section class="section level2"><h2 id="export-formats">Export formats<a class="anchor" aria-label="anchor" href="#export-formats"></a>
 </h2>
-<p>In complete mode, <code><a href="../reference/label_print.html">label_print()</a></code> exports PDF (default), PNG images or ZPL code for Zebra thermal printers. For ZPL, use the printer resolution as <code>dpi</code> (203 or 300).</p>
+<p>In complete mode, <code><a href="../reference/label_print.html">label_print()</a></code> exports PDF (default), PNG images or ZPL code for Zebra thermal printers. For ZPL, use the printer resolution as <code>dpi</code> (203 or 300). With <code>nlabels</code> you can print only the first labels as a test.</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># one PNG per page</span></span>
 <span><span class="va">label</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"complete"</span>, filename <span class="op">=</span> <span class="st">"labels"</span>, format <span class="op">=</span> <span class="st">"png"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Zebra printers: one ZPL block per label</span></span>
-<span><span class="va">label</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"complete"</span>, filename <span class="op">=</span> <span class="st">"labels"</span>, format <span class="op">=</span> <span class="st">"zpl"</span>, dpi <span class="op">=</span> <span class="fl">203</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">label</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"complete"</span>, filename <span class="op">=</span> <span class="st">"labels"</span>, format <span class="op">=</span> <span class="st">"zpl"</span>, dpi <span class="op">=</span> <span class="fl">203</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># test with the first two labels</span></span>
+<span><span class="va">label</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"complete"</span>, filename <span class="op">=</span> <span class="st">"test"</span>, format <span class="op">=</span> <span class="st">"zpl"</span>, dpi <span class="op">=</span> <span class="fl">203</span>, nlabels <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
 </div>
+<p>The <code>.zpl</code> file is sent directly (raw) to the printer, for example with the Zebra Setup Utilities.</p>
 </section><section class="section level2"><h2 id="round-stickers">Round stickers<a class="anchor" aria-label="anchor" href="#round-stickers"></a>
 </h2>
-<p><code>include_shape(value = "circle")</code> makes round stickers, with the same options as the hexagon. See the <a href="huito-circle.html">round huito sticker</a>.</p>
+<p><code>include_shape(value = "circle")</code> makes round stickers, with the same options as the hexagon. With a QR code, for example:</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/label_layout.html">label_layout</a></span><span class="op">(</span>size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5.08</span>, <span class="fl">5.08</span><span class="op">)</span></span>
+<span>             , border_width <span class="op">=</span> <span class="fl">0</span></span>
+<span>             , background <span class="op">=</span> <span class="st">"transparent"</span></span>
+<span>             <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/include_shape.html">include_shape</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"circle"</span></span>
+<span>                , size <span class="op">=</span> <span class="fl">5.08</span></span>
+<span>                , border_width <span class="op">=</span> <span class="fl">3</span></span>
+<span>                , border_color <span class="op">=</span> <span class="st">"#009966"</span></span>
+<span>                , background <span class="op">=</span> <span class="st">"white"</span></span>
+<span>                , position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.54</span>, <span class="fl">2.54</span><span class="op">)</span></span>
+<span>                <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/include_barcode.html">include_barcode</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"https://huito.inkaverse.com/"</span></span>
+<span>                  , size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.4</span>, <span class="fl">2.4</span><span class="op">)</span></span>
+<span>                  , position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.54</span>, <span class="fl">2.8</span><span class="op">)</span></span>
+<span>                  <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/include_text.html">include_text</a></span><span class="op">(</span>value <span class="op">=</span> <span class="st">"huito"</span></span>
+<span>               , position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2.54</span>, <span class="fl">1.1</span><span class="op">)</span></span>
+<span>               , size <span class="op">=</span> <span class="fl">16</span></span>
+<span>               , fontface <span class="op">=</span> <span class="st">"bold"</span></span>
+<span>               <span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"preview"</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="sheets_files/figure-html/unnamed-chunk-14-1.png" class="quarto-figure quarto-figure-center" style="width:98.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>See also the <a href="huito-circle.html">round huito sticker</a>.</p>
 </section><section class="section level2"><h2 id="save-and-load-designs">Save and load designs<a class="anchor" aria-label="anchor" href="#save-and-load-designs"></a>
 </h2>
-<p><code><a href="../reference/label_save.html">label_save()</a></code> keeps the design (and its data) in a JSON file; <code><a href="../reference/label_load.html">label_load()</a></code> brings it back. <code><a href="../reference/label_load.html">label_load()</a></code> also opens the designs exported from the <a href="https://tocapu.inkaverse.com/" class="external-link">Tocapu app</a> (<code><a href="../reference/huito_app.html">huito_app()</a></code>).</p>
+<p><code><a href="../reference/label_save.html">label_save()</a></code> keeps the design (and its data) in a JSON file; <code><a href="../reference/label_load.html">label_load()</a></code> brings it back.</p>
 <div class="cell" data-layout-align="center">
-<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">file</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span>fileext <span class="op">=</span> <span class="st">".json"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/label_save.html">label_save</a></span><span class="op">(</span><span class="va">label</span>, <span class="va">file</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">label2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/label_load.html">label_load</a></span><span class="op">(</span><span class="va">file</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span><span class="va">label</span><span class="op">$</span><span class="va">opts</span>, <span class="va">label2</span><span class="op">$</span><span class="va">opts</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">label</span><span class="op">$</span><span class="va">opts</span>, <span class="va">label2</span><span class="op">$</span><span class="va">opts</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 </div>
+<p>Use <code>data</code> to print the same design with another fieldbook. It needs the same column names:</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/label_load.html">label_load</a></span><span class="op">(</span><span class="va">file</span>, data <span class="op">=</span> <span class="va">new_fieldbook</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"complete"</span><span class="op">)</span></span></code></pre></div>
+</div>
+</section><section class="section level2"><h2 id="tocapu-app-and-rstudio-addin">Tocapu app and RStudio addin<a class="anchor" aria-label="anchor" href="#tocapu-app-and-rstudio-addin"></a>
+</h2>
+<p><a href="https://tocapu.inkaverse.com/" class="external-link">Tocapu</a> is the web app to design labels without code. Open it with <code><a href="../reference/huito_app.html">huito_app()</a></code> or, in RStudio, from the <strong>Addins</strong> menu: <strong>Tocapu</strong>. Export the design as <code>.json</code> and open it in R with <code><a href="../reference/label_load.html">label_load()</a></code>:</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/huito_app.html">huito_app</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/label_load.html">label_load</a></span><span class="op">(</span><span class="st">"tocapu-design.json"</span>, data <span class="op">=</span> <span class="va">fb</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
+<span>  <span class="fu"><a href="../reference/label_print.html">label_print</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"complete"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<p>More details in the <a href="tocapu.html">Tocapu article</a>.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
@@ -316,7 +506,8 @@
       }
     }
   });
-  </script></main>
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
