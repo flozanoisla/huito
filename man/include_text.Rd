@@ -40,7 +40,8 @@ include_text(
 
 \item{angle}{angle of the text}
 
-\item{opts}{list arguments from draw_label()}
+\item{opts}{named list with arguments from draw_label(), e.g.
+\code{list(hjust = 0, vjust = 0)}. Only constant values are allowed}
 
 \item{max_width}{maximum text width in label units. When the text is wider,
 the font size is reduced so it fits; useful for long dynamic values

@@ -8,7 +8,9 @@
 #' @param size image size
 #' @param position position coordinate
 #' @param value column or path
-#' @param opts R magick functions
+#' @param opts R magick functions, e.g. `list("image_rotate(90)")`. Only
+#'   functions that transform the image are allowed, with constant values as
+#'   arguments
 #'
 #' @return data frame
 #'

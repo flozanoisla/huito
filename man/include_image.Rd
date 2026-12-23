@@ -27,7 +27,9 @@ include_image(
 
 \item{units}{units for the label options}
 
-\item{opts}{R magick functions}
+\item{opts}{R magick functions, e.g. \code{list("image_rotate(90)")}. Only
+functions that transform the image are allowed, with constant values as
+arguments}
 }
 \value{
 data frame

@@ -12,7 +12,8 @@
 #' @param color image color
 #' @param value column or string
 #' @param angle angle of the text
-#' @param opts list arguments from draw_label()
+#' @param opts named list with arguments from draw_label(), e.g.
+#'   `list(hjust = 0, vjust = 0)`. Only constant values are allowed
 #' @param max_width maximum text width in label units. When the text is wider,
 #'   the font size is reduced so it fits; useful for long dynamic values
 #'   (numeric: NA, no limit)

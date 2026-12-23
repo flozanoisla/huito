@@ -200,7 +200,12 @@ tocapu_to_label <- function(design, data = NULL) {
       if (is.null(ly)) next
 
       path <- if (!is.null(ly$data_b64) && nzchar(ly$data_b64)) {
-        f <- tempfile(fileext = paste0(".", ly$file_ext %||% "png"))
+        # the extension comes from the file: it must not change the folder
+        ext <- as.character(ly$file_ext %||% "png")
+        if (!grepl("^[[:alnum:]]{1,5}$", ext)) {
+          stop("Invalid image extension in the design file", call. = FALSE)
+        }
+        f <- tempfile(fileext = paste0(".", ext))
         writeBin(jsonlite::base64_dec(ly$data_b64), f)
         f
       } else {

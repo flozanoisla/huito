@@ -9,7 +9,9 @@ image_import(image, opts = NA)
 \arguments{
 \item{image}{image path or URL}
 
-\item{opts}{R magick functions by layers}
+\item{opts}{R magick functions by layers, e.g. \code{"image_rotate(90)"}. Only
+functions that transform the image are allowed, with constant values as
+arguments}
 }
 \value{
 image

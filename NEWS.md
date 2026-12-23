@@ -1,5 +1,18 @@
 # huito 0.3.0
 
+## Security
+
+- `label_print()` no longer evaluates the fieldbook values or the design options as R code. Before, a crafted value in the data or in a `.json` design could run commands on the computer that prints the labels. Update if you print fieldbooks or designs from other people. Thanks to [kta1kri](https://github.com/kta1kri) for the report.
+- `include_image(opts = )` and `image_import(opts = )` only accept `magick` functions that transform the image (e.g. `image_rotate(90)`), with constant values as arguments.
+- Images must be an existing file or an `http(s)` URL. `label_load()` checks the extension of the images embedded in a design.
+
+## Bug fixes
+
+- Values with quotes or backslashes (e.g. `O'Neill`) are printed as they are. Before, they stopped `label_print()` or changed the text.
+- `include_text(opts = list(hjust = , vjust = ))` now applies each argument by its name. Before, `vjust` was ignored, so these texts can move slightly.
+
+## Other changes
+
 - New RStudio addin "Tocapu" to open the Tocapu app from the Addins menu.
 - Tocapu has a new address: <https://tocapu.inkaverse.com/>. Updated `huito_app()` and the documentation.
 - Extended the "Sheets, barcodes and printers" vignette: QR and Code 128 barcodes, minimum barcode width, sheet preview, round sticker and the RStudio addin. The Code 128 example now uses a short identifier that can be scanned.

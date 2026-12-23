@@ -274,122 +274,19 @@ label_print <- function(label
     tidyr::separate("size", c("W", "H"), remove = F, sep = "[*]", fill = 'right') %>% 
     tidyr::separate("to", c("X2", "Y2"), remove = F, sep = "[*]", fill = 'right') %>% 
     dplyr::mutate(code = dplyr::coalesce(as.character(.data$code), "qr")) %>% 
-    dplyr::mutate(max_width = suppressWarnings(as.numeric(.data$max_width))) %>% 
-    dplyr::mutate(border_width = dplyr::case_when(
-      .data$border_width %in% 0 & .data$class %in% "label" ~ "element_blank()"
-      , .data$border_width > 0 & .data$class %in% "label" ~ paste0("element_rect(fill = NA, colour = , '", .data$border_color ,"'"
-                                                                   , ", linewidth =", .data$border_width, ")")
-      , TRUE ~ as.character(.data$border_width)
-    )) %>% 
-    dplyr::mutate(margin = dplyr::case_when(
-      .data$class %in% "label" ~ paste0("c(", paste0({{margin}}, collapse = ","), ")")
-      , TRUE ~ as.character(.data$margin)
-    ))
+    dplyr::mutate(max_width = suppressWarnings(as.numeric(.data$max_width)))
   
-  # unite-data --------------------------------------------------------------
+  # layers ------------------------------------------------------------------
   
-  tolabel <- dt2label %>%
-    dplyr::mutate(layer = dplyr::case_when(
-      
-      .data$class %in% "label" & .data$nlayer %in% 0 ~ paste0("cowplot::ggdraw(xlim = c(0,",  .data$W ,")"
-                                                              , ", ylim = c(0,", .data$H, ")"
-                                                              , ", clip = 'on')"
-      )
-      
-      , .data$class %in% "label" & .data$nlayer %in% 99 ~ paste0("theme(panel.background = element_rect(fill = '" , .data$color, "'"
-                                                                 , ", colour = NA)"
-                                                                 , ", panel.border = ", .data$border_width
-                                                                 , ", plot.margin = unit(", .data$margin, ", '", .data$units, "')"
-                                                                 , ", complete = TRUE)"
-      )
-      
-      , .data$class %in% "text" ~ paste0("do.call(cowplot::draw_label"
-                                         , ", list(label = '", paste0(.data$prefix,.data$value), "'"
-                                         , ", x = ", .data$X
-                                         , ", y = ", .data$Y
-                                         , ", size = ", dplyr::if_else(
-                                           is.na(.data$max_width)
-                                           , as.character(.data$size)
-                                           , paste0("text_fit('", paste0(.data$prefix, .data$value), "'"
-                                                    , ", size = ", .data$size
-                                                    , ", max_width = ", .data$max_width
-                                                    , ", font = '", .data$font, "'"
-                                                    , ", fontface = '", .data$fontface, "'"
-                                                    , ", units = '", label_opts$units, "')"))
-                                         , ", angle = ", .data$angle
-                                         , ", fontfamily = '", .data$font, "'"
-                                         , ", fontface = '", .data$fontface, "'"
-                                         , ", color = '", .data$color, "'"
-                                         , ", ", .data$opts
-                                         , "))")
-      
-      , .data$class %in% "barcode" ~ paste0("cowplot::draw_plot(barcode_", .data$code
-                                            , "('", .data$value , "'"
-                                            , ", color = '", .data$color, "')"
-                                            , ", x =", X, ", y =", Y
-                                            , ", width =", W, ", height =", H
-                                            , ", halign = 0.5, valign = 0.5"
-                                            , ", hjust = 0.5, vjust = 0.5"
-                                            , ")")
-      
-      , .data$class %in% "image" ~ paste0("cowplot::draw_plot("
-                                          , "grid::rasterGrob(image_import("
-                                          , "'", .data$value, "'"
-                                          , ", '", .data$opts, "'"
-                                          , ")"
-                                          , ", width = grid::unit(1, 'npc')"
-                                          , ", height = grid::unit(1, 'npc')"
-                                          , ")"
-                                          , ", x =", .data$X, ", y =", .data$Y
-                                          , ", width =", .data$W, ", height =", .data$H
-                                          , ", halign = 0.5, valign = 0.5"
-                                          , ", hjust = 0.5, vjust = 0.5"
-                                          , ")")
-      
-      , .data$class %in% "line" ~ paste0("cowplot::draw_grob(grid::segmentsGrob("
-                                         , "x0 = ", .data$X, " / ", label_dimension[1]
-                                         , ", y0 = ", .data$Y, " / ", label_dimension[2]
-                                         , ", x1 = ", .data$X2, " / ", label_dimension[1]
-                                         , ", y1 = ", .data$Y2, " / ", label_dimension[2]
-                                         , ", gp = grid::gpar(col = '", .data$color, "'"
-                                         , ", lwd = ", .data$linewidth, " * ggplot2::.pt"
-                                         , ", lty = '", .data$linetype, "'"
-                                         , ", lineend = 'butt'))"
-                                         , ", x = 0, y = 0"
-                                         , ", width = ", label_dimension[1]
-                                         , ", height = ", label_dimension[2], ")")
-
-      , .data$class %in% "box" ~ paste0("cowplot::draw_grob(grid::roundrectGrob("
-                                        , "r = grid::unit(", .data$radius, ", 'snpc')"
-                                        , ", gp = grid::gpar(fill = '", .data$color, "'"
-                                        , ", col = '", .data$border_color, "'"
-                                        , ", lwd = ", .data$linewidth, " * ggplot2::.pt"
-                                        , ", lty = '", .data$linetype, "'))"
-                                        , ", x = ", .data$X, ", y = ", .data$Y
-                                        , ", width = ", .data$W, ", height = ", .data$H
-                                        , ", hjust = 0.5, vjust = 0.5)")
-
-      , .data$class %in% "shape" ~ paste0("cowplot::draw_plot(huito::shape_"
-                                          , .data$value
-                                          , "(size = ", .data$size
-                                          , ", border_width = ", .data$border_width
-                                          , ", background = '", .data$color
-                                          , "', border_color = '", .data$border_color
-                                          , "', panel_color = '", .data$panel_color
-                                          , "', panel_size = ", .data$panel_size
-                                          , ")"
-                                          , ", width = ", .data$size
-                                          , ", height = ", .data$size
-                                          , ", x = ", .data$X, ", y = ", .data$Y
-                                          , ", halign = 0.5, valign = 0.5"
-                                          , ", hjust = 0.5, vjust = 0.5"
-                                          , ")")
-    )) %>%
-    dplyr::select("nlayer", "nlabel", "layer") %>%
-    dplyr::mutate(dplyr::across(c("nlayer", "nlabel"), as.numeric)) %>%
-    dplyr::arrange(.data$nlayer, .data$nlabel, .by_group = T) %>% 
-    dplyr::select(!"nlayer") %>% 
-    replace(is.na(.), 0)
+  build <- function(x) {
+    
+    dt2label %>% 
+      dplyr::filter(.data$nlabel %in% as.character(x)) %>% 
+      label_build(label_size = label_dimension
+                  , margin = margin
+                  , units = label_opts$units)
+    
+  }
   
   # -------------------------------------------------------------------------
   
@@ -397,13 +294,7 @@ label_print <- function(label
   
   if (mode =="sample"| mode == "preview") {
     
-    layers <- tolabel %>%
-      dplyr::filter(.data$nlabel %in% c(0, 1)) %>%
-      dplyr::select("layer") %>%
-      tibble::deframe() %>%
-      paste0(., collapse = " + ")
-    
-    label_print <- eval(parse(text = paste(layers))) 
+    label_print <- build(1)
     
     label_sample <- file.path(
       tempdir()
@@ -448,18 +339,7 @@ label_print <- function(label
   
   if (mode =="complete") {
     
-    label_list <- 1:nlabels %>%
-      purrr::map(function(x) {
-        
-        layers <- tolabel %>%
-          dplyr::filter(.data$nlabel %in% c(0, x)) %>%
-          dplyr::select("layer") %>%
-          tibble::deframe() %>%
-          paste0(., collapse = " + ")
-        
-        eval(parse(text = paste(layers)))
-        
-      })
+    label_list <- seq_len(nlabels) %>% purrr::map(build)
     
     out_base <- sub("\\.(pdf|png|zpl)$", "", filename, ignore.case = TRUE)
     

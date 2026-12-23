@@ -3,7 +3,9 @@
 #' Import images and apply R magick functions
 #'
 #' @param image image path or URL
-#' @param opts R magick functions by layers
+#' @param opts R magick functions by layers, e.g. `"image_rotate(90)"`. Only
+#'   functions that transform the image are allowed, with constant values as
+#'   arguments
 #'
 #' @return image
 #'
@@ -34,34 +36,33 @@ image_import <- function(image
   
   opts <- if(any(is.null(opts)) || any(is.na(opts)) || any(opts == "") || any(opts == "NA")) {
     NA
-  } else if(is.character(opts)) {
+  } else if(is.character(opts) || is.list(opts)) {
     opts %>%
       gsub("[[:space:]]", "", .) %>%
       strsplit(., "[*]") %>%
       unlist() 
   } 
   
-  is_pdf <- grepl(pattern = "\\.pdf(\\?.*)?$", x = trimws(image), ignore.case = TRUE)
+  image <- image_source(image)
   
-  imgtype <- if(is_pdf) { 
+  is_pdf <- is.character(image) && grepl("\\.pdf(\\?.*)?$", image, ignore.case = TRUE)
+  
+  img <- if(is_pdf) { 
     
-    "magick::image_read_pdf(image, density = 300)"
+    magick::image_read_pdf(image, density = 300)
     
   } else {
     
-    "image_read(image)"
+    magick::image_read(image)
     
   }
   
-  img_opts <- c(imgtype, opts) %>% 
-    stats::na.omit(.) %>% 
-    tibble::enframe() %>% 
-    dplyr::select("value") %>% 
-    tibble::deframe() %>% 
-    paste0(collapse = " %>% ")
+  for (opt in opts[!is.na(opts)]) {
+    
+    img <- image_apply_option(img, opt)
+    
+  }
   
-  img_final <- eval(parse(text = img_opts))
-  
-  return(img_final)
+  return(img)
   
 }
