@@ -44,7 +44,9 @@ include_image(
 
 - opts:
 
-  R magick functions
+  R magick functions, e.g. `list("image_rotate(90)")`. Only functions
+  that transform the image are allowed, with constant values as
+  arguments
 
 ## Value
 

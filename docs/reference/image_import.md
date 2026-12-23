@@ -16,7 +16,9 @@ image_import(image, opts = NA)
 
 - opts:
 
-  R magick functions by layers
+  R magick functions by layers, e.g. `"image_rotate(90)"`. Only
+  functions that transform the image are allowed, with constant values
+  as arguments
 
 ## Value
 

@@ -65,7 +65,8 @@ include_text(
 
 - opts:
 
-  list arguments from draw_label()
+  named list with arguments from draw_label(), e.g.
+  `list(hjust = 0, vjust = 0)`. Only constant values are allowed
 
 - max_width:
 

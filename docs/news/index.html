@@ -62,10 +62,27 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="huito-030">huito 0.3.0<a class="anchor" aria-label="anchor" href="#huito-030"></a></h2>
+<div class="section level3">
+<h3 id="security-0-3-0">Security<a class="anchor" aria-label="anchor" href="#security-0-3-0"></a></h3>
+<ul><li>
+<code><a href="../reference/label_print.html">label_print()</a></code> no longer evaluates the fieldbook values or the design options as R code. Before, a crafted value in the data or in a <code>.json</code> design could run commands on the computer that prints the labels. Update if you print fieldbooks or designs from other people. Thanks to <a href="https://github.com/kta1kri" class="external-link">kta1kri</a> for the report.</li>
+<li>
+<code>include_image(opts = )</code> and <code>image_import(opts = )</code> only accept <code>magick</code> functions that transform the image (e.g. <code>image_rotate(90)</code>), with constant values as arguments.</li>
+<li>Images must be an existing file or an <code>http(s)</code> URL. <code><a href="../reference/label_load.html">label_load()</a></code> checks the extension of the images embedded in a design.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-3-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-3-0"></a></h3>
+<ul><li>Values with quotes or backslashes (e.g. <code>O'Neill</code>) are printed as they are. Before, they stopped <code><a href="../reference/label_print.html">label_print()</a></code> or changed the text.</li>
+<li>
+<code>include_text(opts = list(hjust = , vjust = ))</code> now applies each argument by its name. Before, <code>vjust</code> was ignored, so these texts can move slightly.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-changes-0-3-0">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-0-3-0"></a></h3>
 <ul><li>New RStudio addin “Tocapu” to open the Tocapu app from the Addins menu.</li>
 <li>Tocapu has a new address: <a href="https://tocapu.inkaverse.com/" class="external-link uri">https://tocapu.inkaverse.com/</a>. Updated <code><a href="../reference/huito_app.html">huito_app()</a></code> and the documentation.</li>
 <li>Extended the “Sheets, barcodes and printers” vignette: QR and Code 128 barcodes, minimum barcode width, sheet preview, round sticker and the RStudio addin. The Code 128 example now uses a short identifier that can be scanned.</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.9" id="huito-029">huito 0.2.9<a class="anchor" aria-label="anchor" href="#huito-029"></a></h2><p class="text-muted">CRAN release: 2026-12-14</p>
 <ul><li>Fixed broken image URLs in examples and vignettes after the GitHub username change (<code>Flavjack</code> -&gt; <code>flozanoisla</code>).</li>
