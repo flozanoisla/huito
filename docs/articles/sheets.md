@@ -136,7 +136,7 @@ keeps the design (and its data) in a JSON file;
 brings it back.
 [`label_load()`](https://huito.inkaverse.com/reference/label_load.md)
 also opens the designs exported from the [Tocapu
-app](https://vyxugo.shinyapps.io/tocapu/)
+app](https://tocapu.inkaverse.com/)
 ([`huito_app()`](https://huito.inkaverse.com/reference/huito_app.md)).
 
 \

@@ -54,7 +54,7 @@ label_save <- function(label, file, data = TRUE) {
 #' Load a label design
 #'
 #' Load a label design saved with [label_save()], or a design exported from
-#' the Tocapu app (<https://vyxugo.shinyapps.io/tocapu/>).
+#' the Tocapu app (<https://tocapu.inkaverse.com/>).
 #'
 #' @param file path of the JSON file (string)
 #' @param data data for the labels. It replaces the data saved in the file;

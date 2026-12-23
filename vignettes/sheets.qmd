@@ -120,7 +120,7 @@ label %>% label_print(mode = "complete", filename = "labels", format = "zpl", dp
 
 # Save and load designs
 
-`label_save()` keeps the design (and its data) in a JSON file; `label_load()` brings it back. `label_load()` also opens the designs exported from the [Tocapu app](https://vyxugo.shinyapps.io/tocapu/) (`huito_app()`).
+`label_save()` keeps the design (and its data) in a JSON file; `label_load()` brings it back. `label_load()` also opens the designs exported from the [Tocapu app](https://tocapu.inkaverse.com/) (`huito_app()`).
 
 ```{r}
 file <- tempfile(fileext = ".json")

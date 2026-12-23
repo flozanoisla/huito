@@ -17,7 +17,7 @@ label (list with opts and data)
 }
 \description{
 Load a label design saved with \code{\link[=label_save]{label_save()}}, or a design exported from
-the Tocapu app (\url{https://vyxugo.shinyapps.io/tocapu/}).
+the Tocapu app (\url{https://tocapu.inkaverse.com/}).
 }
 \details{
 Tocapu designs keep the label, texts, images, QR codes and the

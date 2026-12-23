@@ -1,5 +1,8 @@
 # huito (development version)
 
+- New RStudio addin "Tocapu" to open the Tocapu app from the Addins menu.
+- Tocapu has a new address: <https://tocapu.inkaverse.com/>. Updated `huito_app()` and the documentation.
+
 # huito 0.2.9
 
 - Fixed broken image URLs in examples and vignettes after the GitHub username change (`Flavjack` -> `flozanoisla`).

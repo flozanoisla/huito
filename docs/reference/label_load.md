@@ -3,7 +3,7 @@
 Load a label design saved with
 [`label_save()`](https://huito.inkaverse.com/reference/label_save.md),
 or a design exported from the Tocapu app
-(<https://vyxugo.shinyapps.io/tocapu/>).
+(<https://tocapu.inkaverse.com/>).
 
 ## Usage
 

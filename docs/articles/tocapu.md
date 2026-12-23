@@ -19,7 +19,7 @@ it.
 Demo
 
 [![Tocapu for
-R](tocapu-1.png "Tocapu")](https://vyxugo.shinyapps.io/tocapu/) Tocapu
+R](tocapu-1.png "Tocapu")](https://tocapu.inkaverse.com/) Tocapu
 
 ## App modules
 

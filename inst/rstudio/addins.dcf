@@ -1,0 +1,4 @@
+Name: Tocapu
+Description: Open Tocapu, the web app to design huito labels and stickers.
+Binding: huito_app
+Interactive: false
