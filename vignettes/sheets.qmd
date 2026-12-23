@@ -1,7 +1,7 @@
 ---
 title: Sheets, barcodes and printers
 description: >
-  Label sheets, Code 128 barcodes, lines and boxes, round stickers, export formats and saved designs.
+  QR and Code 128 barcodes, label sheets, lines and boxes, round stickers, export formats and saved designs.
 vignette: >
   %\VignetteIndexEntry{Sheets, barcodes and printers}
   %\VignetteEncoding{UTF-8}
@@ -33,9 +33,57 @@ library(huito)
 fb <- fieldbook
 ```
 
-# Code 128 barcodes, lines and boxes
+# Barcodes
 
-Besides QR codes, `include_barcode(code = "code128")` draws linear barcodes, read by most handheld scanners. `include_box()` adds a frame or a colored area and `include_line()` a divider. With `max_width`, long texts shrink to fit the label.
+`include_barcode()` adds a barcode layer. The `value` is a column of the data (one code per label) or a fixed text (the same code in all the labels), and `code` is the type of barcode:
+
+| | `code = "qr"` (default) | `code = "code128"` |
+|---|---|---|
+| Shape | Square | Long and low |
+| Reader | Phone camera or 2D scanner | Also the 1D handheld scanners |
+| Text | Any text, including URLs | Printable ASCII characters (no accents or ñ) |
+| Long texts | Yes | No: the barcode grows with each character |
+
+## QR codes
+
+QR codes keep long identifiers in a small space, such as the `barcode` column of the fieldbook:
+
+```{r}
+fb$barcode[1]
+
+fb %>%
+  label_layout(size = c(6.35, 3.81)
+               , border_color = "grey80"
+               ) %>%
+  include_barcode(value = "barcode"
+                  , size = c(2.8, 2.8)
+                  , position = c(1.7, 1.905)
+                  ) %>%
+  include_text(value = "plots"
+               , prefix = "Plot: "
+               , position = c(4.6, 2.4)
+               , size = 14
+               ) %>%
+  include_text(value = "genotypes"
+               , position = c(4.6, 1.4)
+               , size = 14
+               , max_width = 2.8
+               ) %>%
+  label_print(mode = "preview")
+```
+
+## Code 128
+
+Linear barcodes work better with short identifiers. Here, a new column with the plot number:
+
+```{r}
+fb <- fb %>%
+  mutate(id = paste0("HUITO-", plots))
+
+fb$id[1:3]
+```
+
+`include_box()` adds a frame or a colored area and `include_line()` a divider. With `max_width`, long texts shrink to fit the label.
 
 ```{r}
 label <- fb %>%
@@ -57,17 +105,52 @@ label <- fb %>%
                , to = c(5.95, 2.25)
                , linetype = "dashed"
                ) %>%
-  include_barcode(value = "barcode"
+  include_barcode(value = "id"
                   , code = "code128"
                   , size = c(5.6, 1.1)
                   , position = c(3.175, 1.35)
                   ) %>%
-  include_text(value = "barcode"
+  include_text(value = "id"
                , position = c(3.175, 0.5)
-               , size = 6
+               , size = 8
                )
 
 label %>% label_print(mode = "preview")
+```
+
+## Width of a Code 128 barcode
+
+If the bars are too thin, the barcode is printed but it can not be scanned. As a guide, use at least 0.25 mm for the narrowest bar (2 dots in a 203 dpi printer). This function gives the minimum width (in cm) for a text, including the white margins:
+
+```{r}
+code128_width <- function(text, bar = 0.025) {
+  n <- nchar(text)
+  # an even number of digits (4 or more) uses half of the space
+  compact <- grepl("^[0-9]+$", text) & n >= 4 & n %% 2 == 0
+  symbols <- ifelse(compact, n / 2, n)
+  (11 * symbols + 55) * bar
+}
+
+code128_width(c("HUITO-101", "20250101", fb$barcode[1]))
+```
+
+The short identifier fits in the 5.6 cm of the label, but the `barcode` column needs almost 10 cm: use a QR code for it.
+
+> Keep the bars dark on a light background, and scan a printed label before printing all of them.
+
+## Barcodes as plots
+
+`barcode_qr()` and `barcode_code128()` return the barcode as a `ggplot2` object, to use it outside of a label. In `barcode_qr()`, `ecl` is the error correction level: `"L"`, `"M"`, `"Q"` or `"H"` (default). Higher levels resist more damage, but the code has more and smaller modules.
+
+```{r}
+#| fig-width: 6
+#| fig-height: 2
+
+plot_grid(barcode_qr("HUITO-101", ecl = "M") + coord_fixed()
+          , barcode_code128("HUITO-101")
+          , rel_widths = c(1, 2)
+          , scale = 0.8
+          )
 ```
 
 # Label sheets
@@ -82,6 +165,8 @@ label_template()
 label_template("L7160")
 ```
 
+The label size must be the same as the template: here, 6.35 x 3.81 cm.
+
 ```{r}
 #| eval: false
 
@@ -92,17 +177,52 @@ label %>%
               )
 ```
 
+The first page of the sheet:
+
+```{r}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 7.07
+#| out-width: "60%"
+
+sheet <- label %>%
+  label_print(mode = "complete"
+              , filename = file.path(tempdir(), "sheet")
+              , template = "L7160"
+              , nlabels = 21
+              , format = "png"
+              , dpi = 150
+              )
+
+par(mar = rep(0, 4))
+plot(as.raster(image_read(sheet)))
+box(col = "grey60")
+```
+
 For other sheets, give the measures (in cm) of your own sheet:
 
 ```{r}
 label_template(size = c(4.5, 2.5), ncol = 4, nrow = 10, hgap = 0.25)
 ```
 
+Without a template, the labels fill the `paper` (A4 by default) with a `margin` around each one, ready to cut:
+
+```{r}
+#| eval: false
+
+label %>%
+  label_print(mode = "complete"
+              , filename = "labels-A4"
+              , paper = c(21.0, 29.7)
+              , margin = 0.1
+              )
+```
+
 > Print a first page on plain paper and hold it against a sheet: printers can shift the page a few millimeters.
 
 # Export formats
 
-In complete mode, `label_print()` exports PDF (default), PNG images or ZPL code for Zebra thermal printers. For ZPL, use the printer resolution as `dpi` (203 or 300).
+In complete mode, `label_print()` exports PDF (default), PNG images or ZPL code for Zebra thermal printers. For ZPL, use the printer resolution as `dpi` (203 or 300). With `nlabels` you can print only the first labels as a test.
 
 ```{r}
 #| eval: false
@@ -112,16 +232,46 @@ label %>% label_print(mode = "complete", filename = "labels", format = "png")
 
 # Zebra printers: one ZPL block per label
 label %>% label_print(mode = "complete", filename = "labels", format = "zpl", dpi = 203)
+
+# test with the first two labels
+label %>% label_print(mode = "complete", filename = "test", format = "zpl", dpi = 203, nlabels = 2)
 ```
+
+The `.zpl` file is sent directly (raw) to the printer, for example with the Zebra Setup Utilities.
 
 # Round stickers
 
-`include_shape(value = "circle")` makes round stickers, with the same options as the hexagon. See the [round huito sticker](huito-circle.html).
+`include_shape(value = "circle")` makes round stickers, with the same options as the hexagon. With a QR code, for example:
+
+```{r}
+label_layout(size = c(5.08, 5.08)
+             , border_width = 0
+             , background = "transparent"
+             ) %>%
+  include_shape(value = "circle"
+                , size = 5.08
+                , border_width = 3
+                , border_color = "#009966"
+                , background = "white"
+                , position = c(2.54, 2.54)
+                ) %>%
+  include_barcode(value = "https://huito.inkaverse.com/"
+                  , size = c(2.4, 2.4)
+                  , position = c(2.54, 2.8)
+                  ) %>%
+  include_text(value = "huito"
+               , position = c(2.54, 1.1)
+               , size = 16
+               , fontface = "bold"
+               ) %>%
+  label_print(mode = "preview")
+```
+
+See also the [round huito sticker](huito-circle.html).
 
 # Save and load designs
 
-`label_save()` keeps the design (and its data) in a JSON file; `label_load()` brings it back. `label_load()` also opens the designs exported from the [Tocapu app](https://tocapu.inkaverse.com/) (`huito_app()`).
-
+`label_save()` keeps the design (and its data) in a JSON file; `label_load()` brings it back. 
 ```{r}
 file <- tempfile(fileext = ".json")
 
@@ -129,5 +279,29 @@ label_save(label, file)
 
 label2 <- label_load(file)
 
-identical(label$opts, label2$opts)
+all.equal(label$opts, label2$opts)
 ```
+
+Use `data` to print the same design with another fieldbook. It needs the same column names:
+
+```{r}
+#| eval: false
+
+label_load(file, data = new_fieldbook) %>%
+  label_print(mode = "complete")
+```
+
+# Tocapu app and RStudio addin
+
+[Tocapu](https://tocapu.inkaverse.com/) is the web app to design labels without code. Open it with `huito_app()` or, in RStudio, from the **Addins** menu: **Tocapu**. Export the design as `.json` and open it in R with `label_load()`:
+
+```{r}
+#| eval: false
+
+huito_app()
+
+label_load("tocapu-design.json", data = fb) %>%
+  label_print(mode = "complete")
+```
+
+More details in the [Tocapu article](tocapu.html).
